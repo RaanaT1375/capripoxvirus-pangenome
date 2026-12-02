@@ -14,8 +14,8 @@ authors:
     family-names: Rashidi Monfared
 repository-code: https://github.com/RaanaT1375/capripoxvirus-pangenome
 license: MIT
-version: 2.2.0
-doi: 10.5281/zenodo.24420766
+version: 2.2.1
+doi: 10.5281/zenodo.24761255
 keywords:
   - pangenomics
   - Capripoxvirus
