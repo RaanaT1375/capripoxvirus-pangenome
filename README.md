@@ -43,7 +43,7 @@ remains interpretable without intra-population synonymous variation.
 
 ```bash
 # 1. install Nextflow
-curl -s [https://get.nextflow.io](https://get.nextflow.io) | bash
+curl -s https://get.nextflow.io | bash
 
 # 2. check the wiring on the bundled synthetic data (seconds, no tools needed)
 nextflow run RaanaT1375/capripoxvirus-pangenome -profile test -stub-run --outdir results_test
@@ -55,3 +55,28 @@ nextflow run RaanaT1375/capripoxvirus-pangenome \
     --outdir results \
     --host_bowtie2_index /path/to/host_indices \
     --bacteria_mmi /path/to/Bacteria_Representative_DB.mmi
+```
+
+## Repository map
+
+| Path | What it is |
+|---|---|
+| `manuscript/` | The figures, LaTeX source and compiled PDF of the revised manuscript, numbered exactly as in the paper |
+| `supplementary_files/` | The 16 supplementary data files cited in the text, in order of first citation |
+| `main.nf`, `modules/`, `subworkflows/`, `conf/`, `env/`, `bin/` | The Nextflow pipeline, for re-running the analysis on new data |
+| `revision_2026-11/` | Analyses added during the November 2026 revision: ML-polarized and recombination-masked MK tests, ancestral gene-content reconstruction, outgroup-free rooting, nucleotide-level validation of the presence/absence matrix, temporal power analysis |
+| `analysis/` | The original stage-by-stage run, preserved as a provenance record |
+| `figures/` | Plotting code, intermediate panels and the workflow graphic |
+| `docs/` | Pipeline documentation and caveats |
+
+## Which numbers are authoritative
+
+The manuscript and the supplementary data files define every published value.
+`analysis/` and `revision_2026-11/` show how those values were produced and
+include earlier runs that were superseded along the way, so where a file in
+either folder disagrees with the paper, the paper is correct. Each of those
+folders carries a README stating what it supersedes.
+
+Figures and supplementary files were renumbered during the revision. Scripts
+and intermediate outputs still carry the earlier names, so match figures to the
+paper using `manuscript/figures/` only.

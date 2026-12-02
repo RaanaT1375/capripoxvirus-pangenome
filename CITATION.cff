@@ -8,14 +8,14 @@ authors:
   - given-names: Raana
     family-names: Tabashiri
     orcid: https://orcid.org/0009-0003-7975-6686
-  - given-names: Sajad
-    family-names: Rashidi Monfared
   - given-names: Ali Akbar
     family-names: Masoudi
+  - given-names: Sajad
+    family-names: Rashidi Monfared
 repository-code: https://github.com/RaanaT1375/capripoxvirus-pangenome
 license: MIT
-version: 2.1.0
-doi: 10.5281/zenodo.21996311
+version: 2.2.0
+doi: 10.5281/zenodo.24420766
 keywords:
   - pangenomics
   - Capripoxvirus
@@ -27,12 +27,14 @@ keywords:
 preferred-citation:
   type: article
   title: >-
-    Pangenomic Evaluation of Host Adaptation and Recombination-Mediated
-    Emergence in Capripoxviruses
+    Population-genetic pan-genomic analysis of ancestral polygenic adaptation
+    in lumpy skin disease virus
   authors:
     - given-names: Raana
       family-names: Tabashiri
-    - given-names: Sajad
-      family-names: Rashidi Monfared
     - given-names: Ali Akbar
       family-names: Masoudi
+    - given-names: Sajad
+      family-names: Rashidi Monfared
+  journal: Scientific Reports
+  year: 2026

@@ -1,0 +1,2205 @@
+% =====================================================================
+\documentclass[fleqn,10pt]{wlscirep}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[numbers]{natbib}
+
+\usepackage[justification=justified, singlelinecheck=false, format=plain]{caption}
+
+\title{Population-genetic pan-genomic analysis of ancestral polygenic
+adaptation in lumpy skin disease virus}
+
+\author[1]{Raana Tabashiri}
+\author[2,*]{Ali Akbar Masoudi}
+\author[1]{Sajad Rashidi Monfared}
+
+\affil[1]{Agricultural Biotechnology Department, Faculty of Agriculture, Tarbiat Modares University, Tehran, Iran}
+\affil[2]{Department of Animal Science, Faculty of Agriculture, Tarbiat Modares University, Tehran, Iran}
+
+\affil[*]{masoudia@modares.ac.ir}
+
+\begin{abstract}
+Detecting adaptive evolution in recently expanded viral populations requires
+models aligned with their clonal demography. Across 290 curated
+\textit{Capripoxvirus} genomes, we show that conventional codon-substitution
+models are statistically unidentifiable within lumpy skin disease virus
+(LSDV), with synonymous rates approaching zero at 88--96\% of sites and 30
+of 56 testable genes returning zero likelihood-ratio statistics. A population-genetic framework provides an estimable alternative: a polarized
+McDonald--Kreitman test attributes a substantial fraction of fixed amino-acid
+differences on the ancestral LSDV branch to polygenic directional selection
+($\alpha = 0.45$--$0.63$ across polarization, recombination-masking, and
+locus-exclusion schemes; primary maximum-likelihood estimate $\alpha = 0.63$,
+95\% CI 0.26--0.77, $p = 9.0\times10^{-3}$; $\alpha = 0.51$ excluding one
+alignment-flagged locus; $\alpha = 0.59$ when recombinant codons are masked).
+Positional screening isolates 40 high-confidence substitutions across 18 core
+genes, while gene-level constraint differs significantly across functional
+classes (Kruskal--Wallis $p = 0.0024$, $n = 43$ classified genes), tightest
+in transcription machinery and loosest in host-interaction factors.
+Outgroup-free non-reversible rooting favours LSDV as sister to SPPV and GTPV
+across ten balanced replicates as a likelihood preference with competing
+rootings not excluded ($\mathrm{AU}\ p = 0.068$), and core-genome screening
+yields 35 lineage-diagnostic sites (34 distinct positions) alongside ancestral
+recombination breakpoints shared by 100 circulating genomes. Curation removed
+46 assemblies (10 incomplete, 32 contaminated and four chimeric) and revealed that
+accessory-genome associations track data provenance instead of viral biology,
+indicating the need for sequence-level validation in viral pan-genomics.
+
+\vspace{1em}
+\noindent \textbf{Keywords:} Capripoxvirus, pan-genomics, McDonald--Kreitman test,
+non-reversible rooting, recombination, clonal populations, molecular evolution.
+\end{abstract}
+\begin{document}
+
+\flushbottom
+\maketitle
+\thispagestyle{empty}
+
+
+\section*{Introduction}
+
+Lumpy skin disease is a transboundary infection of cattle and water
+buffalo, notifiable to the World Organisation for Animal Health, which
+causes fever, nodular skin lesions, loss of milk yield, damage to hides and
+reproductive failure \citep{whittle2023lumpy, nesterov2022experimentally}.
+Its agent, lumpy skin disease virus (LSDV), belongs to the genus
+\textit{Capripoxvirus} of the family \textit{Poxviridae} alongside sheeppox
+virus (SPPV) and goatpox virus (GTPV). The three share approximately 96--97\%
+nucleotide identity and cross-react serologically, yet maintain distinct
+natural host ranges \citep{xie2024genomic, saltykov2021genetic}.
+
+Capripoxvirus genomes are AT-rich and approximately 150--151 kbp. Their
+organisation is bipartite: a collinear central region encoding replicative
+and structural machinery, flanked by variable termini that carry the
+determinants of host range, virulence and immune evasion, including ankyrin
+repeat and kelch-like families, interleukin receptor homologues and
+endoplasmic-reticulum apoptosis regulators such as LSDV154
+\citep{tulman2001genome, tulman2002genomes, paungpin2022coding}. In SPPV and
+GTPV, nine LSDV genes with likely virulence and host-range functions are
+fragmented or disrupted while remaining intact in LSDV
+\citep{tulman2002genomes}. Attenuation in
+legacy vaccine strains likewise maps to these terminal loci.
+
+After six decades confined largely to sub-Saharan Africa, LSDV reached the
+Middle East in 1989 and subsequently spread through the Caucasus, the
+Balkans, the Russian Federation, Central Asia and East and Southeast Asia
+\citep{sprygin2020evidence}. Control relies on movement restriction and on
+live attenuated vaccines, either homologous LSDV strains or heterologous
+SPPV and GTPV strains. The concurrent circulation of field virus and
+replication-competent vaccine virus in adjacent zones produced recombinant
+vaccine-like strains, first documented in Russia in 2017 and typified by
+Saratov/2017 and Udmurtiya/2019, whose genomes combine a Neethling-derived
+backbone with field-derived tracts \citep{sprygin2018analysis,
+krotova2022characterization}. These strains transmit efficiently without
+arthropod vectors under insect-proof containment, which accounts for spread
+during northern winters \citep{nesterov2022experimentally,
+shumilova2022recombinant}.
+
+How selection has acted across the genus during this expansion is less
+clear, and the obstacle is partly methodological. Selective pressure on
+coding genes is conventionally summarised by $d_N/d_S$, whose
+interpretation assumes that the differences counted are substitutions fixed
+along independent lineages. Sequences drawn from a single recently expanded
+population violate that assumption. Slightly deleterious non-synonymous
+mutations have not had time to be purged and segregate at low frequency,
+inflating the non-synonymous count; the relationship between selection
+strength and $d_N/d_S$ ceases to be monotonic, so $d_N/d_S>1$ is no longer
+a reliable indicator of adaptation at short timescales
+\citep{kryazhimskiy2008population, mugal2014time}.
+
+The McDonald--Kreitman (MK) test avoids this by contrasting fixed
+differences between lineages with polymorphism segregating within one of
+them \citep{mcdonald1991adaptive, soni2022new}. Under neutrality the two
+ratios are equal; an excess of fixed non-synonymous differences yields the
+adaptive fraction
+\begin{equation*}
+\alpha = 1 - \frac{P_N / P_S}{D_N / D_S}
+\end{equation*}
+\citep{smith2002amino}. Because segregating slightly deleterious mutations
+bias $\alpha$ downwards, low-frequency variants are conventionally excluded
+\citep{fay2001positive, charlesworth2008mcdonald, eyre2009estimating}.
+Significance across genes is assessed with the Cochran--Mantel--Haenszel
+(CMH) test \citep{mantel1959statistical}, and the direction-of-selection
+statistic provides an independent, less biased measure of directionality
+\citep{stoletzki2011estimation}; model-based estimators of the rate of
+adaptation offer a complementary route where the data support them
+\citep{murga2024efficient}.
+
+This study set out to establish whether codon-substitution models are
+identifiable within the clonal LSDV population, which we treat as an open
+question, and, where they are not, to quantify
+adaptation by population-genetic means. Identifiability is judged
+from the distribution of synonymous rates, from protein haplotype richness
+and from the frequency of degenerate likelihood-ratio statistics. The
+accompanying question is whether the core genome evolves predominantly
+under purifying selection, with any adaptive signal confined to the
+ancestral LSDV branch rather than to the contemporary expansion.
+
+Three premises have to hold before either question can be answered, and
+each is tested here explicitly: that the genomic architecture is
+partitioned by species, with LSDV, SPPV and GTPV reciprocally monophyletic
+and the branch leading to LSDV correctly identified; that circulating
+recombinant lineages descend from a single ancestral event rather than from
+ongoing field exchange, so that polymorphism can be treated as vertically
+inherited; and that phenotype-associated accessory orthogroups reflect gene
+content rather than annotation dropout or archival provenance, which is
+tested by rebuilding the presence--absence matrix from nucleotide searches.
+The phenotypes available are those the public archives record: geographic
+origin, host species, vaccine versus field status and recombination status.
+Standardised clinical severity and experimentally determined transmission
+route are not recorded, so no hypothesis is advanced here about virulence or
+vector independence.
+
+\section*{Results}
+\label{sec:results}
+
+\subsection*{Dataset curation}
+\label{subsec:dataset_results}
+
+Of 139 raw sequencing datasets and 242 assembled genomes retrieved from
+GenBank and the European Nucleotide Archive, 14 long-read datasets were
+removed under a short-read-only criterion, three for low post-trimming
+quality, one as a cDNA library and one for prior DNase treatment. Fifty-two
+targeted amplicon datasets representing paired or overlapping runs were
+merged to reconstruct 26 genomes, giving an initial curated set of 336
+isolates: 94 from raw reads and 242 assembled.
+The set comprised LSDV ($n=280$), SPPV ($n=37$) and GTPV ($n=19$) from 45
+countries, and included four wildlife isolates (three springbok, \textit{Antidorcas marsupialis}, and one giraffe, \textit{Giraffa camelopardalis}), together with 25 vaccine-derived strains (17 LSDV, 6
+SPPV, 2 GTPV), of which 20 (13 LSDV, 5 SPPV, 2 GTPV) survive curation and
+enter the 290-genome dataset, and 10 previously annotated recombinant LSDV strains
+(Supplementary Table~\ref{tblS1}, Supplementary Figure~\ref{SFig1},
+Supplementary File S1).
+
+Three filters then removed material that would have propagated into the
+pan-genome. Completeness screening removed 10 assemblies lacking nine or
+more near-core genes. Proteome screening against the LSDV reference
+proteome removed 32 genomes exceeding a 20\% no-hit threshold; more than
+93.6\% of their unmapped proteins matched bovine endogenous retroviruses
+and environmental bacteriophages, not divergent viral genes. That
+threshold is not an artefact of reference bias: the canonical SPPV and GTPV
+reference proteomes returned a 0\% no-hit rate against the same database,
+so natural divergence within the genus does not approach it
+(Supplementary Figure~\ref{SFig2}).
+
+The third filter checked each assembly reconstructed by merging paired
+amplicon runs, by cross-referencing the \texttt{SampleName} and recorded
+origin of its constituent runs. Six merges were found to combine runs from
+different isolates; two of the resulting assemblies had already been
+removed by the completeness filter, and the remaining four were discarded,
+since a chimeric consensus cannot be repaired by excising a junction. The
+six isolates were re-merged on \texttt{SampleName}, documented in the
+repository curation records (with full run metadata in Supplementary File S1),
+and excluded from the 290-genome analysis set. Removing
+these 46 assemblies (10 incomplete, 32 contaminated, 4 chimeric) from the
+initial 336 isolates yielded the final curated set of 290 genomes used for
+all inference below: 240 LSDV, 34 SPPV and 16 GTPV.
+Of the 46 isolates removed from the curated set of 336, 41 were among the 94
+assembled here from raw reads and five among the 242 public assemblies, so
+the final dataset comprises 53 assemblies generated in this study and 237
+retrieved as assemblies. The attrition falls disproportionately on the
+genomes we assembled because completeness and contamination criteria are
+applied to our own draft assemblies at the contig level, whereas a deposited
+assembly has already passed its submitter's filters; this asymmetry is
+relevant to the provenance analysis below.
+
+A further pattern emerged downstream. Orthology clustering of the 290
+genomes assigned 45,273 predicted genes to 206 orthogroups, leaving 105
+genes (0.23\%) unassigned. Partitioning those orthogroups by the provenance
+of the genomes carrying them shows that 30 are present exclusively in
+genomes we assembled de novo from raw reads and absent from every
+publicly deposited assembly in the dataset. All 30 fall in the cloud
+compartment, and they account for 14.6\% of the pan-genome.
+
+Provenance exclusivity of this kind has two possible causes that the
+presence/absence matrix cannot distinguish. One is biological: a gene
+genuinely restricted to lineages that only this study has sequenced. The
+other is methodological: short contigs of residual host or environmental
+sequence that survived the 20\% proteome threshold (one of the 30
+provenance-exclusive orthogroups, \textit{OG0000205}, is annotated
+as a retroviral Gag-Pro-Pol polyprotein), or differences in ORF-calling
+sensitivity arising from draft contig fragmentation and assembly-level
+variation even under uniform Prokka re-annotation. Distinguishing the two
+requires searching the deposited genomes at the nucleotide level rather
+than comparing gene calls, which we do in the accessory-genome validation section below.
+
+We therefore retain all 206 orthogroups in the pan-genome partition reported
+in the controls section below and treat provenance exclusivity as a flag on
+the affected orthogroups rather than as grounds for exclusion. Its consequences for the association
+analysis are reported in the pan-GWAS section, where three of the seven convergent associations involve provenance-exclusive orthogroups.
+Supplementary File S2 lists all 30 with the genomes carrying them.
+
+\subsection*{Gene-level evolutionary constraint and codon-model identifiability}\label{subsec:dnds_failure}
+
+Codon-based $d_N/d_S$ models proved unidentifiable within the LSDV population, and the diagnostics below establish why.
+
+Across the genus, the 60 single-copy core genes behave as a strongly
+constrained compartment. Under the MG94xREV baseline every orthogroup
+returned a global ratio below one (median $\omega_{MG94} = 0.169$, maximum
+0.791), with the lowest values in essential machinery such as the RNA
+polymerase subunits encoded by \textit{LSDV116} and \textit{LSDV096}
+($\omega_{MG94} \le 0.10$). Nine orthogroups returned a mean $\omega \ge 1$
+under the unconstrained BUSTED model; in each case this came from a
+low-weight tail class, with $\omega_{max}$ reaching $1.7 \times 10^{4}$, and
+not from elevated divergence across the locus, which is why loci
+are ranked throughout by the MG94xREV baseline (Table~\ref{tbl_selection},
+Supplementary Figure~\ref{SFig5}).
+
+BUSTED flagged 10 core genes for episodic diversifying selection at $q<0.05$,
+and aBSREL on the ancestral LSDV stem branch flagged two loci
+(\textit{OG0000120} and \textit{OG0000067}), neither of which survives
+inspection. In \textit{OG0000120} (immunoglobulin-domain OX-2-like protein,
+a CD200 homologue; also flagged by BUSTED), aBSREL returned $\omega = 697.6$
+(LRT $=103.5$, $p<0.001$), but the substitutions were not distributed across
+the gene: a Kolmogorov--Smirnov test rejected uniformity ($D = 0.802$,
+$p<10^{-9}$) and placed them in a 29-codon block at the C-terminus, where
+sliding-window analysis records 36.1\% alignment gaps corresponding to a
+species-specific 7-residue indel and a divergent hydrophobic tail. The weight
+of the extreme rate class (0.141) matches the proportional length of that
+block (13.4\% of the gene), showing that the signal is a local alignment
+artefact. The second aBSREL stem hit, \textit{OG0000067}
+($\omega_{MG94} = 0.791$, the highest global ratio in the core genome, with
+no significant BUSTED signal), was a degenerate fit with both baseline and
+positive-class $\omega$ pinned at $10^{10}$ due to complete synonymous-rate
+collapse ($dS = 0$) on the stem branch. Thus, the loci with the strongest
+episodic statistics are not those with the highest global divergence, which
+is the pattern expected when episodic models respond to alignment and
+denominator pathologies, not to selection.
+
+A site-level scan (MEME) of the five BUSTED-significant core genes with the
+highest global $\omega_{MG94}$ ratios (\textit{OG0000120}, \textit{OG0000103},
+\textit{OG0000123}, \textit{OG0000110}, and \textit{OG0000116}) returned no
+site under diversifying selection. Two codons in \textit{OG0000116}
+(superoxide dismutase precursor) reached $p<0.05$, but at both the
+synonymous rate was approximately zero, so the elevated ratio reflects a
+vanishing denominator restricted to one or two terminal branches.
+
+Restricting the analysis to LSDV alone made the difficulty plainer. BUSTED
+flagged 11 genes at $q<0.05$, yet the median gene carried only six distinct
+protein sequences among 240 genomes; 88--96\% of codon sites in those 11
+genes had a synonymous rate of approximately zero; and 30 of 56 testable
+genes (four of the 60 core genes had zero polymorphic sites within LSDV)
+returned a likelihood-ratio statistic of exactly zero, meaning the
+alternative model could not be distinguished from the null at all.
+RELAX likewise failed to fit the alternative model ($K \neq 1$) for 24 of
+60 genes (40\%), by collapse of the synonymous rate distribution; among the
+36 that converged, 11 indicated intensification and 5 relaxation, with no
+coherent genome-wide direction.
+
+Quantifying the diversity that underlies this is instructive. On the 20,983
+gap-free nucleotide columns of the core alignment, the 240 LSDV genomes
+collapse to 48 distinct haplotypes, with 61 genomes sharing a single
+identical sequence; SPPV collapses from 34 genomes to 24 haplotypes and
+GTPV from 16 to 12. Nucleotide diversity is $\pi = 4.87 \times 10^{-3}$ in
+LSDV, $7.49 \times 10^{-4}$ in SPPV and $5.36 \times 10^{-3}$ in GTPV. The
+LSDV figure is not low in absolute terms, exceeding SPPV by sixfold, but it is distributed as a few widely separated haplotype groups rather
+than as many closely related ones, which is precisely the configuration
+that starves a per-site codon model of synonymous information while leaving
+total divergence substantial. Low diversity and low haplotype richness are
+distinct properties, and it is the second that these models are sensitive to.
+
+\subsubsection*{Constraint and gene function}
+
+That per-site codon models are unidentifiable here does not mean the
+selective landscape is unstructured; it means the models were asked a
+question at the wrong resolution. Ranking the 60 universal single-copy core genes by their MG94$\times$REV
+global ratio, a gene-level quantity that does not depend on the unstable
+per-site tail, and grouping the 43 functionally classified genes across six
+categories (17 genes remained unassigned; class sizes: DNA replication
+$n = 3$, redox/metabolism $n = 4$, membrane/EEV $n = 6$, transcription
+$n = 8$, host interaction $n = 9$, virion assembly $n = 13$) gives a
+significant difference in constraint (Kruskal--Wallis $H = 18.529$,
+$\mathrm{df} = 5$, $p = 0.0024$). The ordering is the expected
+one: transcription and RNA-processing machinery is most constrained (median
+$\omega_{MG94} = 0.105$) and genes annotated as host-interaction factors
+least (median $0.273$), a 2.6-fold difference in median constraint. Under
+pairwise Mann--Whitney tests with Holm correction only the extremes of that
+gradient separate individually (host interaction against transcription,
+$p = 0.0012$); the intermediate classes do not, as expected at these class
+sizes.
+
+Two caveats apply to this comparison. First, genes were assigned to classes
+from their product annotation, not from their $\omega$, and the keyword rules
+were revised once, blind to the $\omega_{MG94}$ values, after an initial pass
+left 25 of the 60 genes unassigned and returned a weaker result
+($p = 0.023$); the revision added
+abbreviations and gene families the first pass had missed
+(\textit{IL-18}, \textit{IFN}, \textit{PKR}, \textit{N1R}, LAP/PHD and EGF
+domains) instead of moving any gene between defined classes. The
+eight manual overrides and the full 60-gene table
+are given in Supplementary File S3 so that the assignment can be audited or
+replaced. Second, this is a comparison of gene-level averages and carries no
+implication that any individual locus is under positive selection; the preceding subsection indicates that such per-locus claims are not well supported in this dataset.
+
+\subsection*{Ancestral polygenic adaptation on the LSDV branch}
+\label{subsec:mk_test_results}
+
+\subsubsection*{Polarization by ancestral state reconstruction}
+Because contemporary polymorphism and ancestral divergence must be
+separated for an MK test, and because the outgroup consensus used in our
+initial analysis discards every site where the two outgroup species differ,
+ancestral codons were reconstructed by maximum likelihood. Each per-gene
+tree was rooted on the SPPV+GTPV clade and ancestral states inferred under
+GTR+F+G4, retaining a site only where every position of the ancestral codon
+had posterior probability $\ge 0.90$. This assigned a confident ancestral
+codon at 16,018 of 16,215 sites (98.8\%), against 14,412 (88.9\%) under the consensus rule, an increase of 9.9 percentage points (an 11.1\% relative increase) in usable sites.
+
+The polarized test gave a clear excess of fixed non-synonymous divergence
+on the branch leading to LSDV (Figure~\ref{Fig4}A). Using the consensus
+polarization and the 227 non-vaccine LSDV genomes, the lineage carries 74.8
+non-synonymous and 83.2 synonymous fixed differences against 106.5 and
+299.5 segregating sites at a 5\% minor-allele cutoff, giving
+$\alpha = 0.604$ (CMH $p = 0.0090$, Mantel--Haenszel odds ratio 1.98).
+Under the maximum-likelihood polarization ($D_n = 69.8$ and $D_s = 67.2$
+fixed differences against $P_n = 146.0$ and $P_s = 379.0$ segregating sites),
+the estimate is $\alpha = 0.629$ (CMH $p = 9.0 \times 10^{-3}$), with a
+bootstrap 95\% confidence interval of 0.26--0.77 from 10,000 resamples of the
+60 orthogroups (Table~\ref{tbl_mk_robustness}). The two polarizations agree within a fraction of the interval
+width.
+
+The posterior-probability threshold behaves as a precision--power trade-off
+rather than as a free parameter (Table~\ref{tbl_mk_robustness}A). Relaxing it
+to $PP \ge 0.50$ admits every codon (16,208 of 16,215) and gives
+$\alpha = 0.658$ ($p = 6.7 \times 10^{-5}$); tightening it to $PP \ge 0.95$
+retains 97.9\% and gives $\alpha = 0.688$ ($p = 0.026$). The estimate is
+therefore positive and significant across that range and, if anything, rises
+with stringency. At $PP \ge 0.99$ it reaches 0.827 but ceases to be
+significant ($p = 0.71$), because synonymous divergence is what erodes first:
+$D_s$ falls from 67.2 to 12.8 while $D_n$ falls only from 69.8 to 28.2, since
+the codons that reconstruct with near-certainty are the most conserved ones.
+That row is reported as a limit of the data, not as a stronger result. We
+adopt $PP \ge 0.90$ as the primary threshold because it is the most
+permissive value at which the reconstruction is confident at essentially every
+site. A second, more conservative estimator that counts divergence only along
+the stem edge, between the reconstructed outgroup ancestor and the
+reconstructed LSDV ancestor, gives $\alpha = 0.457$ ($p = 0.034$) at the same
+threshold, which is the lower end of the range quoted throughout.
+
+The signal is polygenic. No individual orthogroup passes a false discovery
+rate threshold, while the aggregate is significant. A Wilcoxon signed-rank
+test on per-gene direction-of-selection scores recovers the same direction
+independently ($p = 0.013$). This check is included because the CMH test
+operates on fractional contingency tables generated by pathway averaging.
+
+The estimate is a lower bound. Polarization discards every fixed difference
+that cannot be confidently assigned to the LSDV branch, reducing $D_n$ from
+343.1 to 74.8 under outgroup consensus (69.8 under ML), and sites both polymorphic and divergent are credited to
+polymorphism, which lowers $D_n$ and raises $P_n$ together.
+
+\subsubsection*{The frequency cutoff, and what the excluded variants are}
+The cutoff was treated as a parameter and swept across six values
+(Table~\ref{tbl_mk_robustness}, Figure~\ref{Fig4}C). Because divergence is defined against the
+outgroup, $D_n$ and $D_s$ are invariant throughout, so the sweep isolates
+the effect on polymorphism. From 1\% to 15\% the estimate stayed positive,
+significant and within a narrow band (0.449, 0.471, 0.604, 0.609, 0.556;
+CMH $p$ between $7.8\times10^{-3}$ and $4.5\times10^{-2}$). Only the
+unfiltered analysis was unstable, where $\alpha$ fell to 0.275 with an
+interval spanning zero ($p = 0.64$).
+
+The composition of the excluded variants supports the filter empirically
+rather than by convention. Below 1\% the non-synonymous to synonymous ratio
+among polymorphisms is 1.90 (75.3 versus 39.7) and between 1\% and 5\% it
+is 3.05 (49.7 versus 16.3), against 0.36 among retained variants above 5\%.
+The rare classes are four- to eightfold enriched for amino-acid-altering
+changes, the signature of segregating slightly deleterious mutations rather
+than neutral standing variation. At 15\% the synonymous count itself erodes
+sharply (280.5 to 174.5), marking the practical upper limit.
+
+Contrary to what a partial analysis had suggested, this excess is not
+confined to the tissue-culture-passaged clade. Including vaccine-derived
+genomes shifted $\alpha$ negligibly at most cutoffs (0.271 versus 0.275 at
+0\%; 0.608 versus 0.609 at 10\%) and moderately only at 5\% (0.496 versus
+0.604). Passage history contributes to the rare-variant excess but does not
+account for it; it is a general property of a recently expanded clonal
+population.
+
+\subsubsection*{Robustness to recombination, rooting and alignment}
+Recombination is the most serious alternative explanation for a positive
+$\alpha$ here, because an MK test assumes polymorphism and divergence arise
+from the same mutational process whereas recombination imports variants
+from a divergent donor, and 29.2\% of the core alignment carries inferred
+recombinant tracts.
+
+Partitioning genomes by recombination ancestry appears to remove the signal:
+the 133 genomes with no inferred recombination give $\alpha = -0.104$
+($p = 0.914$) while the 94 recombinant-descended genomes give
+$\alpha = 0.522$ ($p = 0.028$). This contrast does not test the question at
+issue. Dropping genomes discards
+nearly 90\% of the standing synonymous variation ($P_s$ falls nearly tenfold, from 379.0 to 39.3) and simultaneously reclassifies sites from polymorphism to
+divergence, which is why $D_n$ and $D_s$ \textit{rise} in the
+non-recombinant subset (to 108.8 and 159.2). The resulting estimate is
+dominated by loss of power and by reclassification, not by removal of a
+confound.
+
+The more appropriate test masks recombinant \textit{regions} and retains
+every genome. Translating the Gubbins intervals from whole-genome core
+alignment coordinates into codon coordinates (Methods) gave intervals
+covering 29.0\% of the core alignment, which reproduces independently the
+29.2\% obtained from the Gubbins summary output. Masking each codon in the genomes that Gubbins infers to carry it
+left $\alpha = 0.588$ (CMH $p = 0.0096$); masking the union of all inferred
+intervals across every branch, which is considerably more aggressive than
+what Gubbins actually infers, left $\alpha = 0.454$ ($p = 0.043$)
+(Table~\ref{tbl_mk_robustness}, Figure~\ref{Fig4}B). The adaptive signal is therefore not an
+artefact of introgressed polymorphism.
+
+
+Additional checks confirmed robustness to rooting and locus exclusion.
+Because the root of the genus is not certain (Table~\ref{tbl_root}, tested
+below), $\alpha$ was recomputed with the ancestral state
+taken under each of the three competing species rootings. Under the
+outgroup-consensus procedure it did not change, and analytically it cannot:
+the ancestral codon is the consensus of the SPPV and GTPV sequences, and
+neither that consensus nor whether a site is polymorphic within LSDV is
+affected by where the root falls among the three species. The
+maximum-likelihood procedure is not root-independent in the same sense,
+since the reconstructed codon is read at the node separating LSDV from the
+clade placed below it, and that node is defined by the imposed rooting; the
+primary estimate is therefore conditional on the LSDV-basal rooting
+preferred in Table~\ref{tbl_root}, and the agreement between the two
+procedures ($\alpha = 0.629$ against $0.604$) is what bounds the
+consequence. Separately,
+excluding \textit{OG0000120}, the orthogroup whose aBSREL signal proved to
+be an alignment artefact, gave $\alpha = 0.505$ with a smaller
+Mantel--Haenszel $p$ than the full estimate ($0.0023$ against $0.0090$).
+Under ML polarization, that orthogroup contributes 16 of the 69.8 non-synonymous fixed differences,
+so its removal lowers $\alpha$ while sharpening the test: the genome-wide
+estimate neither rests on the locus with the most questionable alignment nor
+depends on retaining it.
+Excluding SRA-derived assemblies changed $\alpha$ by 0.002, and progressive
+masking of gap-containing columns at 1\% and 5\% gave 0.570 and 0.577.
+
+\subsubsection*{Mutational bias}
+Because APOBEC3-mediated editing has been reported in LSDV microevolution
+\citep{desingu2023sign}, we classified every within-LSDV polymorphism and
+every LSDV-branch fixed difference by substitution type and dinucleotide
+context, deriving expected context frequencies from the LSDV consensus base
+composition. Neither class was enriched: TC$\rightarrow$TT accounted for
+25 of 79 polymorphic C$\rightarrow$T changes against an expectation of
+0.319 ($0.99\times$, $p = 0.56$) and 0 of 16 fixed C$\rightarrow$T changes;
+GA$\rightarrow$AA accounted for 25 of 81 polymorphic and 3 of 17 fixed
+G$\rightarrow$A changes, both below expectation. Across all 224 fixed nucleotide changes on the LSDV branch (including
+multi-hit codons), C$\rightarrow$T and G$\rightarrow$A together represented
+14.7\% (33/224), against 50.9\% (114/224) for A$\rightarrow$G and
+T$\rightarrow$C. Although this GC-increasing excess is notable in an AT-rich
+($\sim 73\%$ AT) genome, no masking was applied because a mutational bias
+acting symmetrically on synonymous and non-synonymous sites cancels in the
+MK ratio of ratios.
+
+\subsubsection*{The substitutions themselves, and which may be named}
+
+Because $\alpha$ is an aggregate, we listed the substitutions it is
+estimated from. Restricting to codons whose ancestral state reconstructs at
+$PP \ge 0.90$ at every position and at which the LSDV ingroup is strictly
+monomorphic gives 121 changed codons on the ancestral branch, 60
+non-synonymous and 61 synonymous, distributed over 32 of the 60 core genes.
+These counts are not interchangeable with the 74.8 and 83.2 of the
+outgroup-consensus analysis, which uses
+Nei--Gojobori pathway averaging to distribute codons differing at two
+or three positions fractionally across categories, whereas this one counts
+whole changed codons under a stricter inclusion rule. The ratio of 158 to
+121 is 1.31 substitutions per changed codon, which is what pathway averaging
+over multiply-differing codons produces, and the number of genes with no
+fixed difference differs accordingly (17 under outgroup-consensus
+polarization, 28 under this stricter ML count). Both counts are reported,
+since each answers a different question.
+
+Positional screening removes a third of the list. Applying an exact,
+scale-free test of whether a gene's non-synonymous differences span fewer
+codons than chance allows, to each of the eight genes carrying at least
+three, flags two after Holm correction. \textit{OG0000120} carries 16
+differences within a 31-codon inclusive span of 217 ($p = 4.5 \times 10^{-14}$);
+this independently recovers the C-terminal block identified above by a
+Kolmogorov--Smirnov test (where the gap-window boundary spanned 29 codons),
+returning $D = 0.804$ against the $D = 0.802$ reported there without
+reference to it. \textit{OG0000067} shows the same
+signature, four differences within six codons of 89
+($p = 3.5 \times 10^{-4}$, Holm $p = 0.0024$), which adds positional
+evidence to the synonymous-rate collapse already noted at that locus. A
+dense run of changes within a few dozen codons is one event whatever its
+length, so these two genes contribute 20 of the 60 non-synonymous
+differences but at most two independent events. The remaining 40
+differences, across 18 genes, are positionally unremarkable and are the
+subset we regard as nameable; they are listed in Supplementary File S4.
+\textit{OG0000111} is borderline and is reported as such (raw
+$p = 0.035$, Holm $p = 0.21$). Gap frequency at the retained columns is not
+evidence of good alignment, since the inclusion rule itself admits only
+confidently reconstructed, non-gapped columns.
+
+What the list does not show is any shift in the physicochemical character
+of the changes. Classifying substitutions as radical or conservative by a
+four-category grouping of amino-acid charge and polarity, 34 of the 60
+fixed non-synonymous differences are radical (56.7\%) against 82 of 143
+non-synonymous polymorphisms segregating within LSDV (57.3\%; odds ratio
+0.97, two-sided Fisher $p = 1.00$). If adaptive fixation on this branch favoured
+radical replacements, the comparison is flat enough to exclude any effect
+this dataset could detect, and we draw no inference about the nature of the
+substitutions from it.
+
+
+\subsection*{Methodological prerequisites and genus-level controls}
+The selection inferences above rest on three genus-level premises: that the pan-genome partition and single-copy core are well-defined and free of annotation artefacts, that the branch leading to LSDV is correctly identified, and that circulating recombinants descend from a single ancestral event whose tracts can be masked. The subsections below test each premise directly alongside the archival limits on phylogeographic, temporal, and accessory-genome association inference.
+
+\subsubsection*{Pan-genome architecture, ancestral gene content, and synteny}
+\label{subsec:pan-genome_architecture}
+
+The \textit{Capripoxvirus} pan-genome comprises 206 orthogroups
+(Figure~\ref{Fig1}A, C, D). The strict core ($\ge 99\%$ of genomes) accounts
+for 132 orthogroups (64.1\%) and the soft-core (95--99\%) for 10 (4.9\%), so
+the extended core covers 69.0\% of the repertoire. The shell (15--95\%)
+holds 14 orthogroups (6.8\%) and the cloud ($<15\%$) 50 (24.3\%). The
+frequency spectrum is U-shaped with a depleted shell. We do not infer gene-gain dynamics from this distribution alone: as detailed
+below, ancestral gene-content reconstruction places the vast majority of
+inferred cloud gains on terminal branches (37/49 [75.5\%] across the 237
+public assemblies; 205/228 [89.9\%] across all 290 genomes), compared with
+intermediate terminal fractions in the shell (37/65 [56.9\%] public-only;
+51/91 [56.0\%] full dataset), whereas the soft core carries too few inferred
+gains (1/5 [20.0\%] public-only; 1/4 [25.0\%] full dataset) for quantitative
+rate comparison and is instead dominated by net loss. It is this phylogenetic
+turnover pattern, not the static frequency spectrum, that indicates recent
+and lineage-restricted cloud gains. Thirty of the 50 cloud
+orthogroups are the provenance-exclusive set described above; excluding them
+would leave 176 orthogroups with a 75.0\% strict core and would not change
+any conclusion drawn here, since every selection and phylogenomic analysis
+rests on the single-copy core.
+
+Fitting Heaps' law to the accumulation curve gave an exponent
+$\gamma = 0.0679$ (Figure~\ref{Fig1}B).
+The original formulation of this criterion treats any $\gamma > 0$ as
+open \citep{tettelin2008comparative}, but that binary reading is now
+generally regarded as too coarse, and openness is in any case a property of
+the sample as much as of the taxon. An exponent of 0.0679 is an order of
+magnitude below those reported for the open bacterial pan-genomes in which
+the criterion was developed \citep{tettelin2008comparative}, and the
+accumulation curve saturates within the sampled range, so the capripoxvirus
+pan-genome is best described as effectively closed: added genomes contribute
+rare elements, not new core functions.
+
+A recent pan-genome analysis of GTPV and SPPV reaches a different-looking
+conclusion by a different route. Applying $k$-mer openness statistics to 14
+GTPV and 30 SPPV genomes, it classifies GTPV as closed and SPPV as open or
+marginal \citep{downing2026insights}. Those statistics are not
+interchangeable with Heaps' exponent, the taxon scope differs, and the
+nucleotide-level audit reported below shows that part of what registers as
+accessory content in gene-call data is annotation dropout rather than gene
+absence. We therefore do not read the two classifications as being in
+conflict.
+
+Extracting families with exactly one ortholog in every genome reduced the
+132 strict-core orthogroups to 60 unambiguous single-copy families (Supplementary File S5). The 72
+excluded families either contained in-paralogs or were present in
+$\ge 99\%$ but $<100\%$ of genomes. Auditing these exclusions showed that
+21 of them are absent from only one or two genomes (18 from one, 3 from
+two), so their exclusion is conservative with respect to sequence sampling,
+not evidence of genuine variable presence. Seven, however, encode
+host-interaction functions and their exclusion does restrict the biological
+reach of the selection analyses: OG0000000 (kelch-like, multi-copy in 208
+genomes), OG0000008 and OG0000136 (ankyrin repeat), OG0000040 (host range),
+OG0000011 (interleukin-1 receptor-like), OG0000127 (interferon-$\gamma$
+receptor-like) and OG0000131 (CD47-like). The core selection results above
+therefore describe the conserved replicative and structural compartment and
+do not speak to the multi-copy immunomodulatory families, a limitation
+imposed by the requirement for unambiguous one-to-one orthology.
+
+Principal component analysis of the accessory binary matrix resolved
+non-overlapping LSDV, SPPV and GTPV clusters on the first two components
+(10.9\% and 8.0\% of variance; Figure~\ref{Fig1}E). Ancestral reconstruction
+of gene content over the core phylogeny separates the compartments cleanly
+(Supplementary File S6).
+Restricting the reconstruction to the 237 public assemblies, which carry 176
+of the 206 orthogroups and so exclude the provenance-exclusive fraction
+entirely, the cloud compartment accumulates 49 inferred gains against 11
+losses, with 37 of 49 gains (75.5\%) falling on terminal branches. The soft
+core shows the reverse, 5 gains against 32 losses (1 of 5 gains terminal,
+20.0\%, too few for a quantitative terminal-rate claim), and the shell is
+intermediate (65 gains against 87 losses, 37/65 [56.9\%] terminal).
+Cloud families are therefore short-lived, lineage-restricted acquisitions,
+not an ancestral repertoire being eroded, while the soft core is
+being eroded, which is the pattern we describe for SPPV and GTPV below.
+
+Over all 290 genomes the same reconstruction returns 228 cloud gains against
+11 losses (205/228 [89.9\%] terminal), 91 shell gains against 115 losses
+(51/91 [56.0\%] terminal), and 4 soft-core gains against 39 losses (1/4
+[25.0\%] terminal), and we report the public-assembly figures in
+preference because all 30 provenance-exclusive orthogroups lie in the cloud
+and inflate precisely this statistic: an orthogroup called in a scattered
+subset of the assemblies generated here appears as many independent terminal
+gains. The direction of the result is identical in both, which is why we
+regard it as robust; the magnitude is not, and the conservative figure is
+the one quoted above. One further feature of the reconstruction is
+diagnostic, not evolutionary: the strict core, defined by presence in
+at least 99\% of genomes, registers no gains but 23 losses, 22 of them on
+terminal branches. Terminal-only loss in a compartment defined as near
+universal is per-genome dropout, not gene loss, and it corroborates from an
+independent direction the annotation dropout quantified below.
+
+That observation also bounds the reconstruction itself. It was run on the
+gene-call matrix, and the nucleotide-level audit reported below shows that
+this matrix carries systematic annotation dropout: a gene present in every
+genome but called in one of them enters the reconstruction as a terminal
+gain in the cloud compartment, which is the same error that produces
+terminal-only loss in the strict core. Two of the 30 provenance-exclusive
+orthogroups are demonstrably of this kind. The terminal excess among cloud
+gains is therefore an upper bound on genuine lineage-restricted acquisition,
+and the inference we draw from it is directional, that cloud families turn
+over on short branches rather than representing an eroding ancestral
+repertoire, and not quantitative. Repeating the reconstruction on an
+annotation-independent presence/absence matrix is the test that would
+separate the two, and we identify it as the outstanding one.
+
+\paragraph{Comparative architecture and structural variation.}
+\label{subsec:synteny_results}
+
+Circular BLASTn comparison against the attenuated LSDV reference
+(AF325528.1) showed an unbroken collinear central region across all three
+species (Figure~\ref{Fig2}). LSDV wild-type and vaccine strains aligned
+along the full reference length with no large deletions or rearrangements.
+SPPV and GTPV showed regions of low identity and alignment gaps confined to
+the termini, affecting ankyrin repeat, kelch-like and uncharacterised
+families. Divergence between species is thus non-uniform along the genome
+and concentrated terminally. At a 90\% identity threshold this
+visualisation resolves macro-synteny only and cannot detect recombination
+between near-identical intra-species strains, which is addressed below.
+
+This is consistent with, though not identical to, what pangenome variation
+graph analysis reports for LSDV: approximately 97\% of the genome is shared
+across sampled isolates, and SNP density is about twofold higher at the
+5$'$ and 3$'$ termini than in the core region \citep{downing2026using}.
+The terminal concentration is therefore a relative enrichment rather than
+an exclusive localisation of diversity.
+
+\subsubsection*{Phylogenomic backbone and outgroup-free rooting}
+\label{subsec:phylogeny_results}
+
+Maximum-likelihood inference from the concatenated amino-acid supermatrix
+of the 60 single-copy core genes (290 taxa, 16,215 positions, no missing
+data) recovered three monophyletic clades corresponding to LSDV, SPPV and
+GTPV, each with 100\% ultrafast bootstrap support (Figure~\ref{Fig3}A). The
+deepest split in the topology is therefore by viral species, matching the
+canonical host associations of the genus.
+
+Giraffe- and springbok-derived isolates nested within cattle-derived LSDV
+diversity, and did not form a separate or basal clade. The LSDV clade
+showed geographic and temporal substructure at short branch lengths, with
+vaccine strains, classical wild-type lineages and recombinant field strains
+in distinct subclades; SPPV and GTPV formed tighter clades restricted to
+their endemic ranges.
+
+One feature of this topology requires correction relative to our earlier
+reading of it. Each of the three species clades carries 100\% bootstrap
+support, but that support attaches to the split separating LSDV from SPPV
+and GTPV, which in an unrooted tree is a single bipartition and therefore
+carries no information about which side of it holds the root. The base of
+the unrooted amino-acid tree is accordingly a trifurcation, not a resolved
+bifurcation with SPPV and GTPV as a clade. The rooting used in the
+recombination and phylogeographic analyses below was therefore an
+assumption, not a result, which motivated the analysis in the next
+section.
+
+\paragraph{The root of the genus, as a prerequisite for polarization.}
+\label{subsec:root_results}
+
+The McDonald--Kreitman test above polarizes divergence on the branch leading
+to LSDV, so that branch must be correctly identified. Published
+capripoxvirus phylogenies root by designating one species as the outgroup,
+which presupposes the answer, and no external outgroup is close enough to
+root the genus reliably: the nearest chordopoxvirus genera are divergent
+enough in the terminal regions that any alignment spanning them is confined
+to the most conserved core and carries saturated synonymous sites. We
+therefore located the root from the ingroup alone, under substitution models
+that are not time-reversible and whose likelihood consequently depends on
+root position.
+
+A nucleotide supermatrix of the same 60 orthogroups was analysed with each
+candidate rooting imposed in turn and the three compared by the
+approximately unbiased (AU) test, expected-likelihood weights (ELW) and RELL
+(Table~\ref{tbl_root}). Rooting on the branch subtending LSDV gave the best
+likelihood ($\ln L = -92{,}012.621$, ELW 0.894, AU $p = 1.000$); the
+SPPV-basal and GTPV-basal alternatives were worse by
+$\Delta \ln L = 5.374$ and $5.366$ with AU $p = 0.068$ and $0.067$,
+respectively, so neither is excluded at the 5\% level and the result is a
+likelihood preference, not a rejection. Repeating the test on ten replicates
+balanced across the three species recovered LSDV-basal in all ten (mean ELW
+0.916), with at least one alternative remaining inside the 95\% confidence
+set in four replicates (SPPV-basal in four, GTPV-basal in three;
+Supplementary File S7). The branch used for polarization is
+therefore the conventionally assumed one, now supported from within the
+ingroup rather than stipulated, though calibrated analyses of ancient
+sheeppox genomes favour the SPPV-basal alternative
+\citep{daly2026sheeppox} and the question cannot be regarded as settled.
+This sequence-based preference is nonetheless stable to the sampling imbalance that destabilises the
+phylogeographic reconstruction reported below, a contrast that locates that fragility in the geographic metadata, not in the sequence data.
+
+\subsubsection*{Homologous recombination and mosaic lineages}
+\label{subsec:recombination_results}
+
+Parsnp produced a core alignment of 110,321 bp across all 290 genomes,
+approximately 73\% of the canonical 151 kb genome. Gubbins identified 90
+high-confidence recombination blocks (Supplementary File S8). Consolidating
+overlaps, recombinant tracts covered 32,218 bp, or 29.2\% of the alignable
+core (21.3\% of the canonical genome). The global
+recombination-to-mutation ratio was nevertheless low, $r/m = 0.13$ (870
+SNPs introduced by recombination against 6,703 by point mutation), so
+diversification of the genus is predominantly clonal at the
+macro-evolutionary scale.
+
+Recombination is concentrated in particular lineages. Nine of the ten
+previously annotated recombinant field strains coalesce at a single
+internal node (\texttt{Node\_147}), ancestral to a clade of 100
+contemporary genomes. The circulating recombinants are therefore largely
+the radiation of one historical event, not a set of independent
+mosaics. Independent structural turnover does still
+occur: isolate MT134042.1, which falls outside that clade, carries six
+lineage-specific blocks spanning 5,253 bp (Figure~\ref{Fig3}B).
+
+The 180 breakpoints bounding those blocks are not uniformly placed along the
+core alignment ($\chi^2 = 221.1$ over 50 equal bins spanning the 110,662-bp
+Gubbins alignment coordinate range, $p = 1 \times 10^{-23}$;
+Kolmogorov--Smirnov $D = 0.211$, $p = 1.7 \times 10^{-7}$). Combining both
+outer thirds yields only a marginal two-sided departure (131/180 vs. 120
+expected; two-sided binomial $p = 0.083$, one-sided $p = 0.047$) because
+depletion in the 5$'$ third (42 breakpoints) offsets strong enrichment in the
+3$'$ third (89 breakpoints; middle third: 49). Testing the 3$'$ end directly
+reveals significant terminal enrichment (89/180 in the 3$'$ third, one-sided
+binomial $p = 5.8 \times 10^{-6}$), driven largely by the final 10 kb
+(48/180 breakpoints, 26.7\% in 9.0\% of the alignment; one-sided binomial
+$p = 5.7 \times 10^{-12}$), where the interval 102,000--110,662 bp is covered
+by up to nine independent blocks. Breakpoints are thus significantly
+concentrated at the 3$'$ end of the core alignment, combining local recurrence
+with terminal enrichment in agreement with the elevated terminal diversity
+reported for LSDV \citep{downing2026using}. Because Gubbins labels branches and not
+nodes, the ancestral event itself resolves to the seven blocks on the branch
+entering \texttt{Node\_147}, all seven applying to the same 100 descendant
+genomes as a single event on one branch should; blocks on branches leaving
+that node are confined to sub-lineages and are not shared by the clade
+(Supplementary File S9).
+
+\paragraph{Population structure.}
+\label{subsec:baps_results}
+
+fastBAPS applied to the 4,425 recombination-free core polymorphic sites
+partitioned the 290 genomes into five stable clusters, consistent across
+alternative priors; the optimised hyperparameter converged near its lower
+bound (0.004), reflecting shallow divergence between clusters. Cluster 5
+($n=139$) is the clonal LSDV backbone, predominantly Indian, Albanian and
+Bangladeshi, with no major recombination footprint. Clusters 2 ($n=34$) and
+3 ($n=16$) correspond exactly to SPPV and GTPV. Clusters 1 ($n=67$) and 4
+($n=34$) together comprise 101 genomes: the 100 descendants of
+\texttt{Node\_147} plus the single independent recombinant, bifurcated
+between Asia and Africa (Figure~\ref{Fig3}C). The five clusters partition
+the dataset without overlap ($67+34+16+34+139=290$). Three methods resting on different assumptions (supermatrix likelihood, recombination detection and Bayesian SNP clustering) therefore recover the same
+partition. Table~\ref{tbl_nomenclature_crosswalk} maps these clusters onto
+the established LSDV nomenclature.
+
+\subsubsection*{Intercontinental dispersal dynamics and temporal structure}
+\label{subsec:phylogeography_results}
+
+Discrete reconstruction under MPPA resolved 506 coherent transmission
+branches, leaving 70 edges ambiguous. Transitions were directional in a
+pattern matching the recorded history of the disease: Africa to Asia
+occurred 10 times, 3.3-fold more often than the reverse, and Asia to Europe
+7 times, 7-fold more often than the reverse (Supplementary
+Figure~\ref{SFig3}).
+
+The ancestral root state, by contrast, was not recoverable. On the complete
+dataset ($n=289$) MPPA assigned Asia with marginal posterior probability
+0.927. Under balanced subsampling ($n=156$, ten replicates) the root
+resolved to a single state in five replicates and remained ambiguous in
+five, and the resolved replicates disagreed: three recovered Asia
+(posteriors 0.919, 0.927, 0.938) and two recovered Europe (0.725, 0.733).
+Africa was never the sole resolved state, though it was retained among the
+candidates in each ambiguous replicate (Supplementary File S10).
+
+This is a change of answer, not a loss of resolution, and the
+posterior probabilities did not signal it: replicates recovering Europe did
+so with substantial confidence, although a European origin is incompatible
+with the documented history of the disease. Two factors likely
+contribute. Public repositories hold too few historical African isolates to
+anchor deep nodes once continental sampling is equalised, and the short
+basal branches produced by the high replication fidelity of poxviruses
+leave little signal for deep geographic inference. We therefore report the
+transition pattern among sampled lineages, which is stable, and make no
+claim about the geographic origin of the genus. The same subsampling leaves the sequence-based rooting of the genus unchanged
+(see outgroup-free rooting above), so the instability is specific to the
+geographic trait reconstruction.
+
+Descendants of \texttt{Node\_147} are distributed across Asia (62), Europe
+(19) and Africa (19), placing the ancestral recombination event before
+widespread continental divergence. The one independent recombinant
+(MT134042.1) is European.
+
+\paragraph{Temporal signal in the circulating population.}
+\label{subsec:temporal_results}
+
+Root-to-tip regression on the recombination-filtered topology, restricted
+to the 205 LSDV isolates with high-confidence collection dates (1954--2024),
+gave a significant but negative slope ($-4.87 \times 10^{-5}$
+substitutions/site/year, $R^2 = 0.111$, $p<0.001$), which violates the
+assumptions of a molecular clock. Stratification traced this to
+spatiotemporal entanglement: all 20 pre-2000 isolates are African, while
+the 185 post-2000 isolates are overwhelmingly Eurasian (Supplementary
+Figure~\ref{SFig4}). Geographic origin explained significant variance in
+root-to-tip distance ($F = 6.29$, $p = 0.002$). Excluding vaccine and
+recombinant strains did not correct the slope, but restricting the analysis
+to the post-2000 epoch, the only period with pan-continental sampling, removed its significance ($-5.40 \times 10^{-6}$, $R^2 < 0.001$,
+$p = 0.887$; Table~\ref{tbl_temporal}, Supplementary File S11).
+
+A non-significant regression does not distinguish the absence of a signal
+from the absence of power to detect one. The only LSDV-specific rate estimate
+we are aware of is $6.08 \times 10^{-5}$ substitutions/site/year for clade
+1.2 \citep{van2023complete}, which over the core alignment predicts 168
+substitutions across a 25-year window against the 210 of residual
+root-to-tip scatter we observe, which are comparable quantities; we therefore do not suggest that structural variation simply overwhelms the clock. What limits the regression appears to be the width of the sampling window: collection dates among the
+post-2000 isolates have a standard deviation of only 3.70 years, which puts
+the smallest slope detectable at 80\% power at
+$1.07 \times 10^{-4}$ substitutions/site/year; statistical power is 35.5\%
+to detect the published LSDV clade 1.2 rate ($6.08 \times 10^{-5}$
+substitutions/site/year) and 5.6\% to detect a general poxvirus rate
+($1.0 \times 10^{-5}$ substitutions/site/year), and date randomisation places
+the observed slope inside the null distribution ($p = 0.89$; Supplementary
+File S12). The
+correct statement is therefore not that LSDV lacks a molecular clock, but
+that a 25-year window of densely sampled, recombination-structured genomes
+cannot resolve one; recombinant ancestry, geography and sampling date are
+not separable here by root-to-tip methods, and time-calibrated coalescent
+inference remains inapplicable.
+
+\subsubsection*{Accessory-genome validation and core-genome lineage-diagnostic sites}
+\label{subsec:gwas_results}
+
+To distinguish genuine gene-content variation from annotation and archival
+effects, we evaluated phenotype associations on both the standard gene-call
+matrix and a nucleotide-level matrix rebuilt via \textit{tblastn} across all
+290 assemblies. Neither matrix yields an interpretable biological
+association, and the two fail for different reasons.
+
+\paragraph{The association analysis on gene calls.}
+Nineteen binary traits were tested against the gene-call matrix (Supplementary File S13). Traits with few positive genomes (giraffe, $n=1$; wildlife, $n=4$; independent recombinant, $n=1$) returned no significant association, which reflects
+power, not biological independence. Requiring both the per-trait
+Bonferroni threshold and a permutation-derived empirical threshold
+($p<0.05$, 1,000 tree-constrained permutations) retained 92 gene--trait
+pairs across 16 traits and 18 orthogroups (Supplementary File S14), of which
+seven met the convergence criterion of at least three independent supporting
+pairs with net positive support (Figure~\ref{Fig5}A, B).
+
+Those seven comprised three orthogroups enriched in African isolates, two in
+Asian, one depleted in European lineages and one enriched in vaccine
+strains. Host tropism was collinear with the basal population structure, since the 34 sheep and 16 goat isolates coincide exactly with fastBAPS clusters 2 and 3, and no host-associated or cluster-associated
+gene was supported by more than two independent pairs, so convergent
+adaptation and phylogenetic inertia are statistically inseparable for those
+traits.
+
+\paragraph{Gene calls do not describe gene content.}
+Because an absence in such a matrix means only that the annotation pipeline
+called no gene at that locus, we tested the seven convergent associations
+directly, searching each assembly for the orthogroup's representative
+protein by \textit{tblastn} and scoring presence at $\ge 80\%$ query
+coverage and $\ge 80\%$ identity. The result does not support the
+associations. \textit{OG0000157}, present in 26 genomes by annotation and
+exclusively Asian, is present in 289 of 290 genomes at the nucleotide level;
+\textit{OG0000154}, the European depletion, in 289; and \textit{OG0000152},
+the vaccine enrichment, in 269.
+
+Extending the search to all 206 orthogroups (Supplementary File S15) shows
+this is systematic rather than confined to the significant loci. Across the matrix, 63 orthogroups
+gained genomes and 68 lost them; total presences rose from 44,048 to 48,535
+(10.2\%). Twenty-five orthogroups gained 50 or more genomes, several
+rising from a single annotated occurrence to all 290 (Table~\ref{tbl_dna_gwas}).
+The pan-genome partition shifts accordingly: the strict core rises from 132
+orthogroups to 139 (67.5\%) and the cloud falls from 50 to 35. The
+accessory compartment of a gene-call matrix is therefore inflated by
+annotation dropout, and the inflation is not random, since it tracks assembly provenance and contig fragmentation.
+Refitting Heaps' law on the nucleotide
+matrix returns $\gamma = 0.0291$, against $\gamma = 0.0675$ for the
+gene-call matrix under the identical fitting procedure, so on a
+sequence-based definition the pan-genome is more closed than the annotation
+implies. The matched pair is quoted here because the two fits must be
+comparable; it differs in the fourth decimal place from the
+$\gamma = 0.0679$ reported above, which is the fit to the accumulation
+curve of Figure~\ref{Fig1}B. All Heaps' law fits reported in this study,
+and the random genome-addition permutation seeds that separate them, are
+tabulated together in Supplementary File S2 so that the values quoted in
+different sections can be matched.
+
+At the same time, two limitations of the nucleotide matrix prevent us from
+treating it as an error-free baseline. Its accumulation curve saturates at 200 of the 206
+orthogroups, which is near-complete sampling and therefore uninformative
+about pan-genome openness; and the number of orthogroups present in
+\emph{every} genome falls from 111 to 92 even as the $\ge 99\%$ core rises.
+A coverage-and-identity threshold of $80\%$ necessarily fails some genuine
+divergent homologues, so the nucleotide search substitutes its own sporadic
+dropout for the annotation's. The direction of the correction is robust, in that gene calls understate gene content, but the revised partition carries an
+error of its own and both are reported in Table~\ref{tbl_dna_gwas}.
+
+\paragraph{The 30 provenance-exclusive orthogroups.}
+The same search settles the question left open at curation, where
+presence/absence of gene calls could not distinguish a gene restricted to
+lineages only this study has sequenced from residual non-viral sequence or
+from differences in ORF-calling sensitivity. Of the 30 orthogroups called
+only in our 53 de novo assemblies, two are recovered at the nucleotide level
+in the public assemblies and 28 are not. Both exceptions are recovered in
+all 237, and one of them, \textit{OG0000204}, is an entry-fusion complex
+protein (OPG076 homologue) annotated in a single genome: these two are
+annotation dropout of a conserved gene, not provenance-specific content. The
+remaining 28 are absent from every public assembly at the sequence level as
+well as in the gene calls, so for those the two explanations are not
+separated by any computation performed here; they are predominantly
+hypothetical proteins, and they include the retroviral Gag-Pro-Pol
+polyprotein \textit{OG0000205} noted above. We therefore treat the
+provenance-exclusive compartment as unresolved rather than as either
+lineage-restricted gene content or confirmed artefact (Supplementary Files S2
+and S15).
+
+\paragraph{The association analysis on sequence.}
+Re-running the identical Scoary analysis on the nucleotide-level matrix, with
+the same tree, traits, thresholds and permutation count, retained 49
+gene--trait pairs across 14 traits and 13 orthogroups, of which six met the
+convergence criterion. Of the original seven, four lost testable
+variance (three being present in 269--290 genomes and \textit{OG0000156} in
+only one); two lost significance; and one survived
+(Table~\ref{tbl_dna_gwas}).
+
+The six that emerge are not the original seven, and they are not biology
+either. Every one of them is perfectly segregated by assembly provenance.
+The four associated with African origin (\textit{OG0000168}, \textit{OG0000179}, \textit{OG0000184} and \textit{OG0000196}) are present at the nucleotide level in 17 to 22 of the 53 genomes we assembled
+here from raw reads and in none of the 237 public assemblies. The orthogroup
+associated with Asian origin and with recombinant status,
+\textit{OG0000155}, shows the converse: present in 49 public assemblies and
+in none of ours. Six of six convergent associations thus partition the
+dataset by who generated the assembly, and by no recorded property
+of the virus, and because the genomes we assembled are disproportionately
+African in origin, provenance and continent are partially collinear.
+
+We therefore report no biological association from this analysis. The
+accessory compartment of this dataset is structured by data provenance, and
+a pan-genome-wide association analysis performed on it recovers that
+structure whichever matrix it is given. Both mechanisms contribute to
+this: absence that reflects annotation, not sequence, which the
+nucleotide-level search corrects, and residual provenance-specific sequence,
+which it does not. The second is the harder problem, because the surviving
+orthogroups are genuinely present in our assemblies and genuinely absent
+from the public ones, so no sequence-level test can separate a gene confined
+to lineages only we have sequenced from sequence introduced during assembly.
+Resolving it requires independent material, namely PCR confirmation on the original isolates; no further computation will do it.
+
+\paragraph{Lineage-diagnostic sites in the core alignment.}
+
+The accessory compartment does not support association testing, but the core
+alignment answers the simpler question diagnostics actually asks: which
+single positions separate one group from all others. Of 4,963 perfectly
+diagnostic grouping--column combinations, spanning 2,592 distinct alignment
+columns, 35 sites across seven groupings survive three filters: removal of the BAPS clusters that duplicate SPPV and GTPV exactly, exclusion
+of sites within 200 bp of any inferred recombinant tract, and selection
+spaced along the alignment rather than by rank, since thousands of sites tie
+at zero exceptions and the unfiltered top-ranked set falls entirely within
+the first few hundred columns. The survivors span approximately 102 kb of the
+core alignment, and one column is diagnostic for two groupings, so the
+panel comprises 34 distinct positions (Supplementary File S16). Two groupings return none, which we report rather
+than omit: no stable site exists for the vaccine strains, as expected where
+vaccine derivation is not a single lineage, nor for BAPS cluster 1. These
+are candidates requiring laboratory validation on material we did not
+generate, not a validated assay.
+
+\section*{Discussion}
+
+This study first diagnoses why per-site codon-substitution models lose identifiability in clonal LSDV populations and then applies a population-genetic framework to quantify ancestral adaptation. Within the LSDV population, per-site
+codon models were not merely underpowered but unidentifiable: a median of six distinct protein sequences
+across 240 genomes, synonymous rates approximately zero at 88--96\% of
+sites, 30 of 56 genes with a likelihood-ratio statistic of exactly zero,
+and 40\% non-convergence under RELAX. Where these models did return
+significant results, the two strongest were traced to a 29-codon
+unalignable block and to a vanishing synonymous denominator. The theoretical
+basis for expecting this is established, in that $d_N/d_S$ is known to behave
+non-monotonically at short timescales and within populations
+\citep{kryazhimskiy2008population, mugal2014time}, but the diagnostic quantities are rarely reported alongside the selection results they
+invalidate. Selection has been examined in this genus before: purifying
+selection and candidate sites have been reported for LSDV microevolution
+\citep{desingu2023sign}, and a direction-of-selection statistic has been
+applied per gene to goatpox and sheeppox with LSDV as comparator
+\citep{downing2026insights}. Neither study reports the identifiability
+diagnostics above, which is what our results bear on. Our haplotype analysis indicates which quantity matters:
+nucleotide diversity in LSDV ($\pi = 4.87\times10^{-3}$) exceeds that in
+SPPV by sixfold, yet the 240 LSDV genomes collapse to 48 distinct
+concatenated nucleotide haplotypes, and the median gene is represented by only
+six distinct protein sequences across all 240. It is haplotype richness, not total diversity, that determines
+whether a per-site codon model can be fitted, and the two can point in
+opposite directions.
+
+The population-genetic alternative gave an interpretable answer. Roughly half of the fixed amino-acid differences on the ancestral
+LSDV branch are attributable to directional selection ($\alpha = 0.45$--$0.63$
+across polarization, masking, and locus-exclusion schemes; primary ML
+estimate $\alpha = 0.63$, and $\alpha = 0.51$ once the single
+alignment-flagged orthogroup is removed), and the signal is polygenic: no
+single gene is significant after correction, while the aggregate is. The
+estimate is stable across the minor-allele cutoff from 1\% to 15\%, across
+outgroup choice and gap-masking threshold, across consensus and
+maximum-likelihood polarization, across the posterior-probability threshold of
+the reconstruction between 0.50 and 0.95 (0.63--0.69), under all three
+competing placements of the genus root when the outgroup consensus is used to
+polarize, and under masking of every codon
+inferred to carry recombination while retaining all 227 genomes
+($\alpha = 0.588$). We stress that the apparent collapse to
+$\alpha = -0.104$ when non-recombinant genomes are analysed alone is not
+evidence against the result: that analysis removes 90\% of synonymous
+polymorphism and reclassifies polymorphic sites as divergence, and its
+counts show both effects directly. We report that analysis alongside the
+masked one, with its counts, so that the difference between the two can be
+assessed directly.
+
+For context, genome-wide $\alpha$ in \textit{Drosophila} is estimated at
+0.45 \citep{smith2002amino}; estimates in hominids are lower and strongly
+method-dependent \citep{eyre2009estimating}. Within this genus the closest
+published quantity is the per-gene direction-of-selection statistic reported
+for goatpox and sheeppox \citep{downing2026insights}, which measures the
+direction of selection at individual genes instead of the genome-wide
+proportion of fixed differences attributable to it, so the two are not
+directly comparable. An estimate in the range 0.51--0.63 therefore
+places LSDV among lineages with substantial historical adaptive divergence,
+which is unsurprising for a virus that colonised a new host subfamily (Bovinae). The
+comparison should not be pressed far, since the three estimates rest on
+different data types and correction schemes. But the
+interval is wide (0.26--0.77) for good reason: the divergence side rests on
+69.8 non-synonymous and 67.2 synonymous fixed differences under ML
+polarization (74.8 and 83.2 under outgroup consensus), and 17 of 60 genes
+carry no fixed difference on the LSDV branch at all under the
+outgroup-consensus counting (28 under the stricter whole-codon count of the
+positional analysis). The value should
+be read as evidence that adaptive fixation was widespread on that branch,
+not as a precise quantity. Nothing in it speaks to ongoing adaptation; the
+contemporary population is, on these data, static.
+
+Selection is not, however, beyond measurement in a clonal population. Per-site
+$\omega$ is what cannot be estimated; constraint averaged over whole genes
+can be, and it is structured. The 2.6-fold spread between transcription machinery and
+host-interaction factors is the pattern expected if the functional classes
+that interact with a changing host environment are the ones under relaxed or
+fluctuating constraint, and it is recovered from exactly the same alignments
+on which the per-site models were unidentifiable. The lesson is one of
+resolution: the question ``which codon is under selection'' has no estimable
+answer in this dataset, while ``which functional class is more constrained''
+does. Positional screening of the branch substitutions makes the same point
+from the opposite direction, in that a third of the non-synonymous differences
+turn out to sit in two short runs, and separating them is what leaves a
+residue list that can be quoted at all.
+
+Independently of the selection estimates, two practical outputs emerge from
+the core alignment: the breakpoints of the single ancestral recombination
+event are shared by all 100 descendant genomes, which is the stability an
+assay target requires and that sub-lineage tracts lack, and thirty-five
+core-genome sites (34 distinct positions) separate seven groupings after recombinant tracts are excluded and
+the survivors spaced along the alignment. Neither is a validated assay, and
+the two groupings that return no usable site (the vaccine strains, whose derivation is not a single lineage, and one BAPS cluster) are reported
+rather than omitted, because the absence is as informative for assay design
+as the presence.
+
+Rooting the genus without an outgroup addressed a circularity in the
+existing literature, where capripoxvirus phylogenies are rooted by
+designating one species as the outgroup. Under non-reversible models the
+likelihood depends on root position, so the question can be asked of the
+ingroup alone. LSDV is recovered as sister to SPPV and GTPV in all ten
+balanced replicates, which is the arrangement conventionally assumed; the contribution is that it is now supported rather than stipulated. The
+alternatives are not rejected ($\mathrm{AU}\ p = 0.068$ and $0.067$), and we present
+this as a preference, not a resolution. That caution is warranted, because
+independent evidence points the other way. An analysis of 21 ancient
+sheeppox genomes spanning the Bronze Age to the early twentieth century,
+calibrated on their archaeological and codicological dates, favours SPPV as
+the earliest-diverging capripoxvirus and reports that the inferred age of
+the genus shifts from roughly 5,000 to roughly 7,300 years before present
+according to whether SPPV or LSDV is enforced as the outgroup
+\citep{daly2026sheeppox}; a pangenome-graph analysis of GTPV and SPPV leans
+the same way \citep{downing2026insights}. Two methodological differences reconcile our
+result with theirs. Their own core-genome
+maximum-likelihood tree marginally favours LSDV diverging first, which is
+the analysis matched to ours, while the SPPV-basal preference rests on a
+calibrated Bayesian reconstruction in which the temporal signal is
+contributed almost entirely by SPPV; and our analysis is uncalibrated,
+asking only which rooting the sequence likelihood prefers under a
+non-reversible model. The root of the genus should therefore be regarded as
+unresolved pending ancient LSDV or GTPV genomes. The consequence for this
+study is bounded: under outgroup-consensus polarization the ancestral codon
+is the SPPV and GTPV consensus, so $\alpha$ is analytically invariant under
+all three rootings, and the maximum-likelihood estimate obtained under the
+preferred rooting agrees with it to within 0.03. The contrast with the
+phylogeographic root is informative: the same subsampling that leaves the
+sequence rooting unchanged makes the ancestral continent flip between Asia
+and Europe with high posterior confidence either way. The fragility lies in
+the geographic metadata and its continental imbalance, not in the sequence
+data, and posterior probability was a poor guide to it.
+
+On the structural side, our analysis supports a reading of capripoxvirus
+molecular epidemiology that whole-genome surveillance in eastern Eurasia
+has reached observationally. Where the Cluster 2.x (Clade 2) recombinants were initially interpreted as evidence of repeated, continuing vaccine--field
+recombination, Sprygin and colleagues report no new recombination signals
+in strains circulating between 2021 and 2023 \citep{sprygin2025whole}. Our
+results give that the phylogenomic form: nine of ten annotated recombinants
+coalesce at one node ancestral to 100 contemporary genomes, fastBAPS
+recovers the same partition from recombination-free sites alone, and
+$r/m = 0.13$. Contemporary diversification proceeds by point mutation from
+an established mosaic backbone, with no evidence of continuing exchange. One
+independent recombinant in 290 genomes shows that the process has not
+stopped, only that it is rare.
+
+The pan-genome itself is effectively closed, with $\gamma = 0.068$ and
+64.1\% of orthogroups in the strict core. The accessory compartment should
+nonetheless be read with care: 30 of the 50 cloud orthogroups occur only in
+genomes we assembled ourselves, and whether that reflects genes unique to
+lineages only this study has sequenced or residual non-viral contigs and
+annotation differences cannot be settled from gene calls alone. This
+is a caution about pan-genome studies built on clinically derived viral
+assemblies, where such artefacts enter the cloud compartment preferentially
+and are invisible to filters applied at the level of whole genomes rather
+than gene families. Gene-content reconstruction over the public assemblies
+alone assigned cloud turnover to 49 gains against 11 losses, with 37 of 49
+gains (75.5\%) on terminal branches, consistent with recent lineage-restricted
+acquisitions. That reconstruction is itself built on gene calls, so the
+terminal fraction is an upper bound and the conclusion we draw from it is
+directional: cloud families turn over on short branches, and we do not
+quantify the rate at which they do so.
+
+Several constraints follow from the design. The study is entirely
+computational, and no isolate was newly sequenced for it: the 53 assemblies
+generated here were built de novo from read sets already deposited in the
+public archives, so the dataset extends the analysable genome collection
+without adding new material to it. The core genes contributing to the adaptive signal have not
+been validated functionally and are candidate targets, not
+determinants; the association analysis yielded no locus we are willing to
+nominate at all. Every association is with a
+recorded label, never with a measured selective agent: continent of
+isolation stands in for an unmeasured combination of vector fauna, cattle
+breed, husbandry and vaccination policy, and the dataset carries none of
+that information. The wildlife isolates sit within cattle-derived diversity,
+which is most parsimoniously read as repeated spillover from sympatric
+livestock, but the four available genomes cannot exclude alternatives. The
+terminal-region divergence seen in the synteny comparison is consistent with
+gene erosion accompanying host specialisation without being evidence of it.
+The selection analyses describe the conserved single-copy compartment and
+are silent on the multi-copy ankyrin and kelch-like families, which were
+excluded because unambiguous one-to-one orthology could not be established;
+since those families are the ones most often implicated in host range, this
+is a substantive restriction, not a technicality. In the pan-GWAS
+only a minority of orthogroups vary in presence/absence and half of those
+are rare, so power is concentrated on intermediate-frequency contrasts.
+Finally, $r/m$ is a genus-level estimate and the Gubbins coordinates refer
+to the core alignment, not to a canonical reference genome.
+
+\section*{Conclusion}
+
+Across 290 curated capripoxvirus genomes, a population-genetic framework
+indicates that much of the fixed amino-acid difference on
+the ancestral LSDV branch is attributable to polygenic directional selection
+($\alpha = 0.45$--$0.63$ across schemes; primary ML estimate $\alpha = 0.63$,
+falling to $0.51$ when the single alignment-flagged orthogroup is excluded),
+with no single gene responsible and with the estimate holding when every
+codon inferred to carry recombination is removed. Gene-level constraint
+likewise remains sharply structured by biological function even where
+per-site codon-substitution models are unidentifiable within the clonal LSDV
+population. At the same time, the public archive places clear bounds on what
+can be inferred: neither a molecular clock nor the ancestral continent of
+the genus is reliably recoverable from the isolates currently available.
+
+Four lines of work follow. The orthogroups that survive association testing
+on the nucleotide-level matrix are present in our assemblies and absent from
+every public one, which no further computation can interpret; PCR on the
+original isolates would directly resolve whether they are real genes or
+sequence introduced during assembly, making that the most direct experimental test of these candidates. Resolving the geographic origin of the genus and restoring a temporal
+signal will require retrospective sequencing of archival African material;
+no analysis of the existing archive can substitute for it. The ancestral
+recombinant breakpoints delineated here are candidate DIVA targets and
+warrant evaluation against field panels, on the reasoning that a stable
+ancestral breakpoint should be a more tractable assay target than a
+transient mosaic region; the thirty-five lineage-diagnostic core sites (34 distinct positions)
+reported alongside them, screened against the recombinant tracts and spaced
+along the alignment, are the corresponding candidates for lineage
+assignment and need the same laboratory evaluation. Finally, recording lesion score, viraemia and
+transmission route alongside sequence submission would replace the
+geographic proxies used here with direct tests of the selective agents
+concerned.
+
+\section*{Methods}
+
+\subsection*{Dataset compilation and metadata curation}
+
+A total of 381 \textit{Capripoxvirus} genomic datasets were compiled by
+querying NCBI GenBank and the European Nucleotide Archive with the keywords
+\textit{Capripoxvirus}, lumpy skin disease virus, sheeppox virus and
+goatpox virus (Supplementary File S1). The initial set comprised assembled
+reference genomes together with raw reads from Illumina (paired- and
+single-end) and IonTorrent (single-end) platforms. Long-read datasets
+(Oxford Nanopore, PacBio) were excluded to maintain platform homogeneity.
+Host species, geographic origin, collection date and clinical phenotype
+(vaccine versus field) were curated for all retained isolates.
+
+\subsection*{Quality control and pre-processing}
+
+Reads were trimmed with fastp v0.23.2 \citep{chen2018fastp} using
+\texttt{--qualified\_quality\_phred 20},
+\texttt{--unqualified\_percent\_limit 20}, sliding-window trimming at both
+ends (\texttt{--cut\_front --cut\_tail}, 4-bp window, mean Phred 25) and
+\texttt{--length\_required 50}; adapters were detected automatically for
+paired-end libraries (\texttt{--detect\_adapter\_for\_pe}). Poly-G/poly-X
+tails from two-colour chemistry and homopolymer errors from IonTorrent were
+mitigated by the platform-aware settings.
+
+\subsection*{Host and environmental depletion}
+
+Quality-filtered reads were mapped against the Ensembl top-level assembly
+of the recorded host (\textit{Bos taurus}, GCA\_002263795.4;
+\textit{Ovis aries}, GCA\_016772045.2; or \textit{Capra hircus},
+GCA\_001704415.1) with Bowtie2 v2.4.5 \citep{langmead2012fast},
+extracting unmapped reads during alignment (\texttt{--un-conc-gz}, or
+\texttt{--un-gz} for single-end libraries).
+
+Bacterial depletion was applied selectively and not to every dataset,
+because aggressive filtering of every dataset risks discarding genuine
+lineage-specific accessory genes, which are the compartment this study set
+out to characterise. All host-depleted datasets were assembled and
+annotated first, and the predicted coding complement of each assembly
+compared against the approximately 156 ORFs expected of a capripoxvirus
+genome. Assemblies exceeding 200 predicted coding sequences were flagged;
+28 datasets met this criterion, with counts ranging from just above the
+threshold to more than 8,000. For these only, host-depleted reads were
+mapped in short-read mode (\texttt{minimap2 -ax sr}) with minimap2
+v2.28-r1209 \citep{li2018minimap2} against an index built from the NCBI
+RefSeq bacterial representative genome collection (retrieved July 2026);
+read pairs were retained only where both mates failed to align
+(\texttt{samtools view -f 12}) and converted back to FASTQ. Positive
+selection of reads against the LSDV reference was explicitly rejected,
+because retaining only reference-matching reads would bias recovered gene
+content toward the reference and preferentially deplete the divergent
+terminal regions central to this analysis.
+
+\subsection*{Assembly and annotation}
+
+First-pass assembly used SPAdes v4.0.0 \citep{bankevich2012spades} with
+\texttt{--careful}, filtered at a 500-bp contig threshold. The 28 flagged
+datasets were re-depleted and re-assembled under \texttt{--only-assembler},
+with contigs below 1,000 bp removed. Assembly quality was assessed with
+QUAST \citep{gurevich2013quast}.
+
+All genomes, assembled and retrieved, were annotated with Prokka v1.14.6
+\citep{seemann2014prokka} under \texttt{--kingdom Viruses}, using a curated
+reference protein set from the LSDV RefSeq assembly (GCF\_000839805.1) via
+\texttt{--proteins} at an E-value cutoff of $1\times10^{-5}$. Re-processed
+assemblies were re-annotated without the homology-directed reference set.
+This affects functional descriptors only, not the pan-genome matrix: coding
+sequences are called by the same gene-prediction step either way, so for a
+given assembly the predicted protein sequences are identical, and
+orthogroup assignment uses sequence similarity rather than annotation
+labels. Residual differences in gene calls between genomes therefore
+reflect assembly contiguity and completeness rather than the annotation
+mode. Per-genome annotation
+provenance is recorded in the repository.
+
+\subsection*{Pan-genomic quality control}
+
+Each predicted proteome was queried against the curated LSDV reference
+proteome (AF325528.1) with DIAMOND \textit{blastp} v2.1.10
+\citep{buchfink2021sensitive} at $1\times10^{-5}$; genomes with $>20\%$
+unmapped proteins were excluded. The threshold was validated by querying
+the canonical SPPV (NC\_004002.1) and GTPV (NC\_004003.1) reference
+proteomes against the same database under identical parameters. Unmapped
+proteins from excluded genomes were taxonomically profiled.
+
+A completeness filter removed assemblies lacking nine or more near-core
+genes, defined by preliminary clustering as orthogroups present in
+$\ge 97\%$ of genomes.
+
+A third filter checked every assembly reconstructed by merging paired
+amplicon runs for chimerism arising from incorrect run pairing, by
+cross-referencing the \texttt{SampleName} and recorded geographic origin of
+the two constituent runs of each merged assembly. Affected assemblies were
+discarded in their entirety rather than locally trimmed, since a chimeric consensus
+cannot be repaired by excising a junction; the isolates were re-merged on
+\texttt{SampleName}, re-assembled, re-filtered and re-annotated under the
+parameters above and documented in the repository curation records (excluded from the 290-genome dataset; full run metadata in Supplementary File S1).
+
+Finally, each inferred orthogroup was classified by the provenance of the
+genomes carrying it. Genomes were partitioned into those assembled de novo
+here from raw reads and those retrieved as public assemblies, and an
+orthogroup was flagged as provenance-exclusive where it was present in at
+least one of the former and absent from every one of the latter. Thirty
+orthogroups met this criterion. They are flagged rather than removed,
+because presence/absence of gene calls cannot distinguish a gene restricted
+to unsequenced lineages from residual non-viral sequence or from
+assembly-level differences in ORF-calling sensitivity (such as contig fragmentation). That distinction requires a
+nucleotide-level search of the deposited genomes, which is described under
+\emph{Nucleotide-level validation of the presence/absence matrix} below.
+All 206 orthogroups are therefore retained in the pan-genome partition and
+in the association analysis, and the flag is reported alongside every
+affected association.
+
+\subsection*{Pan-genome reconstruction and modelling}
+
+Orthogroups were inferred from the standardised proteomes of the 290
+curated genomes with OrthoFinder v3.1.5 \citep{emms2019orthofinder} using
+DIAMOND (\texttt{-S diamond}) \citep{buchfink2021sensitive} in orthogroup
+mode (\texttt{-og}). The binary matrix was partitioned into core
+($\ge 99\%$), soft-core (95--99\%), shell (15--95\%) and cloud ($<15\%$).
+
+Accumulation curves used 100 random permutations of sequential genome
+additions ($N = 1$ to 290), and expansion was modelled by Heaps' law
+($n = k \cdot N^{\gamma}$) \citep{tettelin2008comparative}. Because no numerical threshold on $\gamma$ is standardised and openness
+depends on sampling depth and population structure as well as on the taxon,
+we do not rely on a binary cutoff; instead, we interpret $\gamma$ by its
+magnitude relative to open bacterial pan-genomes and by empirical saturation
+of the accumulation curve. Single-copy orthogroups
+present in every genome without exception were extracted for phylogenomics.
+
+\subsection*{Structural variation and synteny}
+
+Circular genome maps were generated with Proksee
+(\url{https://proksee.ca/}) \citep{grant2023proksee} against the LSDV
+Neethling vaccine reference (AF325528.1), using whole-genome BLASTn at an
+E-value cutoff of $1\times10^{-10}$ and a minimum identity of 90\%.
+
+\subsection*{Supermatrix construction and phylogenomics}
+
+Amino-acid sequences of the 60 universal single-copy orthogroups were
+extracted for all 290 genomes with headers standardised to isolate
+identifiers, aligned per orthogroup with MAFFT v7.526
+\citep{katoh2013mafft} under \texttt{--auto}, and concatenated with a
+partition file recording gene boundaries. Maximum-likelihood inference used
+IQ-TREE v3.0.1 \citep{nguyen2015iq} with a fully partitioned model
+(\texttt{-p}), per-partition model selection by ModelFinder Plus
+(\texttt{-m MFP}) under BIC, and 1,000 ultrafast bootstrap replicates
+(\texttt{-bb 1000}) \citep{hoang2018ufboot2}. Trees were visualised and annotated using ggtree in R (Figure~\ref{Fig3}A) and iTOL v6 \citep{letunic2024interactive} (Supplementary Figure~\ref{SFig3}).
+
+\subsection*{Root inference under non-reversible models}
+\label{subsec:root_methods}
+
+Because time-reversible models are insensitive to root position, the root
+was inferred under the unrestricted non-reversible nucleotide model, whose
+likelihood depends on it. A nucleotide supermatrix was built from the same
+60 orthogroups by back-translating the amino-acid alignments onto the
+corresponding coding sequences, preserving codon boundaries. Three
+candidate rootings were constructed, one per species, by placing the root
+on the branch subtending that species' clade; where the resulting basal
+node was a trifurcation, a zero-length bifurcating node was inserted so
+that the three topologies differ only in root position. Each was optimised
+in IQ-TREE under the unrestricted non-reversible model with the topology
+fixed, and the three compared by tree topology tests
+(\texttt{-z}, \texttt{-zb 10000}, \texttt{-au}), reporting the
+approximately unbiased test, expected-likelihood weights and RELL weights.
+
+To assess sensitivity to the species imbalance of the dataset, ten
+replicates were drawn by random subsampling without replacement to the
+smallest species count, and the comparison repeated on each. We report the
+best-supported rooting per replicate together with mean ELW and AU values
+and the number of replicates in which alternatives remained inside the 95\%
+confidence set.
+
+\subsection*{Core-genome alignment and recombination}
+
+A core-genome alignment of all 290 genomes was built with Parsnp v2.1.5
+\citep{kille2024parsnp}, which aligns conserved collinear blocks and
+thereby excludes structurally complex regions such as the inverted
+terminal repeats, against an LSDV reference backbone and forced to include
+all input genomes (\texttt{-c}); it was exported as multi-FASTA with
+harvesttools v1.3 \citep{treangen2014harvest}. The resulting alignment
+covered 110,321 bp, approximately 73\% of the reference genome length.
+Gubbins reports positions on its own alignment coordinate system, which
+spans 110,662 bp; breakpoint coordinates and the binned density analysis
+are therefore expressed on that range, while all recombination footprint
+percentages are computed against the 110,321-bp exported core alignment.
+
+Recombination was inferred with Gubbins v3.4.3 \citep{croucher2015rapid}
+over five iterations using RAxML \citep{stamatakis2014raxml} as tree
+builder (\texttt{--tree-builder raxml --iterations 5}) under the GTRGAMMA
+model applied by default in that version. Custom scripts parsed the output,
+computed $r/m$ relative to the alignable core sequence space and
+cross-referenced predicted ancestral recombinant nodes against metadata.
+All recombination footprint percentages are expressed relative to the
+110,321-bp core alignment unless stated otherwise, and $r/m$ is a
+genus-level estimate.
+
+\subsection*{Phylogeography and ancestral state reconstruction}
+
+The recombination-filtered maximum-likelihood phylogeny from Gubbins was
+rooted on the SPPV reference (NC\_004002.1), which was then pruned, and
+continental metadata (Africa, Asia, Europe) mapped to the 289 remaining
+tips. Because those tips encompass all three species, the inferred
+continental transitions describe the dispersal history of the whole
+ingroup rather than the epidemiology of LSDV alone.
+
+Reconstruction used PastML v1.9.50 \citep{ishikawa2019fast} with the
+marginal posterior probabilities of ancestral states (MPPA) method and an
+F81-like continuous-time Markov model; MPPA retains multiple states at
+ambiguous nodes, which reduces the inference of artefactual transitions.
+Per-replicate root states and marginal probabilities are in Supplementary
+File S10. Sensitivity to continental sampling imbalance was assessed by
+normalising to the lowest continental frequency ($n=52$, Africa) by random
+sampling without replacement across ten replicates and re-running PastML on
+each pruned sub-tree.
+
+\subsection*{Ancestral gene-content reconstruction}
+
+The presence/absence matrix (206 orthogroups across 290 genomes) was treated
+as a binary alignment of one site per orthogroup on the fixed
+recombination-filtered core topology, and marginal ancestral gene content
+reconstructed at every internal node in IQ-TREE 3 under a two-state
+substitution model with optimised state frequencies (GTR2+FO). Each branch
+was then classified by the transition it carries, gain ($0 \rightarrow 1$)
+or loss ($1 \rightarrow 0$), and independently as terminal or internal, and
+events were tallied by pan-genome compartment. The topology was held fixed
+so that gene-content transitions are inferred on the same tree as every
+other analysis rather than on one estimated from the gene content itself.
+
+Because the low-frequency compartment is structured by assembly provenance,
+the entire reconstruction was repeated on the 237 public assemblies alone,
+which carry 176 of the 206 orthogroups. Those figures are the ones reported,
+for the reason given in the Results. Both runs are in Supplementary File
+S6. Both were performed on the gene-call matrix, so the annotation dropout
+quantified under \emph{Nucleotide-level validation of the presence/absence
+matrix} below propagates into them as spurious terminal gains in the
+low-frequency compartment, and the terminal fractions obtained are
+accordingly treated as upper bounds.
+
+\subsection*{Temporal signal}
+
+Collection dates were extracted from NCBI Entrez and ENA metadata with a
+Biopython workflow \citep{cock2009biopython} and converted to decimal
+years. Because recombination violates the uniform accumulation of mutations
+required by a clock, the recombination-filtered core topology was used.
+The regression was restricted to LSDV to avoid masking intra-species signal
+with inter-species divergence; SPPV and GTPV were used to root the tree and
+then pruned. Root-to-tip distances were extracted with \texttt{Bio.Phylo}
+and ordinary least squares regression fitted against collection date, with
+sensitivity analysis stratified across spatial and temporal epochs.
+Expected substitution counts quoted in the Results were computed from the
+core alignment length and a substitution rate of
+$6.08 \times 10^{-5}$ substitutions/site/year, the LSDV-specific estimate of Van Borm et al.~\citep{van2023complete}, and cross-checked against the
+$1.0 \times 10^{-5}$ figure quoted for poxviruses more generally.
+
+
+Absence of temporal signal was assessed in two further ways, because a
+non-significant regression on its own does not distinguish no signal from no
+power to detect one. Collection dates were permuted across tips 10,000 times
+and the observed slope compared with the resulting null distribution. The
+power calculation then used the residual standard deviation of the fitted
+post-2000 regression as the noise term and the standard deviation of
+collection dates as the predictor spread, giving the standard error of the
+slope as $\sigma_{\text{resid}} / (\sigma_{\text{year}}\sqrt{n-1})$; from
+this the smallest slope detectable at 80\% power with a two-sided test at
+$\alpha = 0.05$, and the power to detect a slope of exactly $\mu$, follow
+directly. Root-to-tip distances from tips sharing ancestry are correlated,
+so this treatment understates the standard error and the resulting power is
+an upper bound; it is reported as such. Inputs, intermediate quantities and
+the rate sensitivity sweep are in Supplementary File S12.
+
+\subsection*{Bayesian population structure}
+
+fastBAPS v1.0.8 \citep{tonkin2019fast} was applied to the 4,425
+recombination-filtered core polymorphic sites from Gubbins, using the
+\texttt{optimise.symmetric} prior to estimate the Dirichlet
+hyperparameter. The number of clusters was determined by Bayesian
+hierarchical partitioning rather than fixed a priori. Stability was
+assessed by comparing clustering across the \texttt{symmetric},
+\texttt{baps} and \texttt{optimise.baps} priors, and final clusters were
+cross-referenced against recombination blocks and geographic metadata.
+
+\subsection*{Pan-genome-wide association}
+
+Association testing used Scoary v1.6.16 \citep{brynildsrud2016rapid} on the
+binary presence/absence matrix (206 orthogroups across 290 genomes, including the 30 flagged as provenance-exclusive)
+against 19 binary traits. Population structure was controlled by supplying
+the core-genome maximum-likelihood phylogeny (\texttt{--newicktree}), which
+activates the pairwise-comparisons algorithm. This does not count genomes;
+it enumerates maximally non-overlapping pairs of terminal nodes differing
+in both gene and trait state, and credits an association only with
+contrasts arising in structurally independent parts of the tree. A gene
+fixed within one clonally expanded lineage therefore yields at most one
+supporting pair however many genomes carry it.
+
+Every reported association had to satisfy two criteria simultaneously: the
+Bonferroni-corrected $p$ returned by Scoary for that trait (Fisher's exact
+$p$ times the number of orthogroups tested for the trait) below 0.05, and
+an empirical $p$ below 0.05 from 1,000 tree-constrained permutations
+(\texttt{-e 1000}, \texttt{--start\_col 15}). Neither alone is sufficient,
+for the reasons given in the Results.
+
+As a stricter reference point, associations were also evaluated against a
+study-wide Bonferroni threshold over all 19 traits and 206 orthogroups
+(3,914 nominal hypotheses, $p < 1.27 \times 10^{-5}$). This is reported for
+context only: it assumes trait independence, which the collinearity between
+host species and BAPS cluster violates, and it overstates the search space,
+since fewer than half the orthogroups vary in presence/absence.
+
+To separate convergent signal from clonal expansion, associations were
+classified as convergent only where supported by at least three independent
+evolutionary events (\textit{Max\_supporting\_pairs} $\ge 3$) with net
+positive pair support; those with two or fewer were classified as
+lineage-specific markers arising from early speciation.
+
+The matrix is strictly binary and contains no missing cells, so no
+missingness threshold or imputation applied. The relevant concern is the
+converse, that a scored absence may reflect assembly dropout rather than
+gene loss, and this was addressed a priori by the two structural filters
+above: fragmented genomes ($n=10$) and contaminated genomes ($n=32$) were
+removed, so every surviving assembly carries an essentially complete
+near-core complement. The 105 genes OrthoFinder left unassigned (0.23\% of
+45,273) were excluded from the matrix. A residual risk of sporadic dropout
+remains, and the convergence criterion mitigates it directly, since
+dropouts are not expected to recur convergently across independent branches
+whereas a convergent association requires at least three independent
+occurrences.
+
+\subsection*{Nucleotide-level validation of the presence/absence matrix}
+\label{subsec:dna_matrix_methods}
+
+Because an absence in a gene-call matrix means only that the annotation
+pipeline predicted no gene at that locus, the matrix was rebuilt
+independently of annotation. The longest member of each of the 206
+orthogroups was taken as a representative protein and searched against a
+nucleotide database of all 290 assemblies with \textit{tblastn}
+(BLAST+, $E<1\times10^{-5}$). An orthogroup was scored present in a genome
+where its best hit covered at least 80\% of the query protein at at least
+80\% identity, summing non-overlapping high-scoring pairs within a contig so
+that a gene interrupted by a contig boundary was not scored absent.
+
+The association analysis was then repeated on the resulting matrix with the
+same tree, traits, thresholds, permutation count and convergence criterion
+as the primary analysis, so that any difference between the two results
+arises from the matrix alone. Orthogroups were additionally partitioned by
+the provenance of the genomes carrying them, separating the 53 genomes
+assembled here from raw reads from the 237 retrieved as public assemblies,
+and an orthogroup was recorded as provenance-segregated where its
+nucleotide-level occurrences fell entirely on one side of that division.
+Sensitivity to the coverage and identity thresholds was assessed by
+repeating the calling step across a range of both.
+
+\subsection*{Selection pressure analysis}
+
+Nucleotide sequences for the 60 single-copy core orthogroups were extracted
+and codon-aware alignments built with pal2nal v14
+\citep{suyama2006pal2nal} guided by the amino-acid alignments, with pruned
+sub-trees from the core phylogeny as the topological framework. Gene-wide
+episodic diversifying selection was tested with BUSTED in HyPhy v2.5.101
+\citep{kosakovsky2020hyphy} under the default configuration, which fits
+synonymous rate variation across sites and thereby reduces the
+false-positive rate otherwise inherent to viral datasets
+\citep{wisotsky2020synonymous}; the number of rate classes fitted per
+orthogroup is recorded in the repository. Four loci
+(\textit{OG0000070}, \textit{OG0000075}, \textit{OG0000091},
+\textit{OG0000121}) failed under the baseline configuration and were re-run
+with relaxed numerical tolerances
+(\texttt{ENV=TOLERATE\_NUMERICAL\_ERRORS=1}); no other invocation used this
+flag.
+
+Because the maximum $\omega$ parameter of the unconstrained BUSTED model is
+unstable in the tail, orthogroups were ranked by the global $\omega$ from
+the MG94xREV baseline. Significance used Benjamini--Hochberg correction
+($q<0.05$).
+
+Site-level selection was tested with MEME on the five BUSTED-significant core
+genes with the highest global $\omega_{MG94}$ ratios (\textit{OG0000120},
+\textit{OG0000103}, \textit{OG0000123}, \textit{OG0000110},
+\textit{OG0000116}). Selecting
+these on the BUSTED results is a data-dependent conditioning, which we note
+explicitly; because no site was ultimately validated, it does not inflate a
+positive claim. Significant sites ($p<0.05$) were checked for synonymous
+rate artefacts, specifically that an elevated ratio was not driven by
+$dS \approx 0$.
+
+\subsection*{Model identifiability diagnostics}
+
+To test codon-model identifiability directly, BUSTED was applied to a pruned dataset of LSDV
+genomes only ($n=240$) and the following diagnostics extracted: the median
+number of unique protein sequences per gene, the distribution of synonymous
+substitution rates, the proportion of sites with $dS \approx 0$, and the
+number of genes returning a likelihood-ratio statistic of zero.
+Independently, haplotype richness and nucleotide diversity were computed
+per species on the gap-free columns of the core alignment (20,983 columns),
+counting distinct sequences and the size of the largest identical group.
+
+\subsection*{McDonald--Kreitman framework}
+
+The MK test used the codon alignments of the 60 single-copy core genes.
+Fixed differences and polymorphisms were polarized to the LSDV branch by
+two independent procedures. In the first, the ancestral state was the
+consensus codon across the SPPV ($n=34$) and GTPV ($n=16$) outgroups,
+requiring $\ge 90\%$ agreement. In the second, each per-gene tree was
+rooted on the SPPV+GTPV clade and ancestral states inferred by maximum
+likelihood in IQ-TREE (\texttt{-asr}) under GTR+F+G4, retaining a site only
+where every position of the ancestral codon carried a marginal posterior
+probability $\ge 0.90$. The threshold was swept across 0.50, 0.90, 0.95 and
+0.99 and every resulting estimate is reported (Table~\ref{tbl_mk_robustness}A),
+including the highest threshold, at which the test loses significance through
+the collapse of synonymous divergence. The primary value was fixed at 0.90 as
+the most permissive threshold at which a confident ancestral codon is assigned
+at essentially every site, and not by reference to the resulting $\alpha$. A
+second estimator counting divergence between the reconstructed outgroup
+ancestor and the reconstructed LSDV ancestor, which localises substitutions to
+the stem edge, was computed at the same thresholds and is reported alongside
+it.
+
+Two filters were applied to the polymorphism counts. The 13 vaccine-derived
+LSDV genomes were removed from the ingroup, leaving 227 field isolates;
+this category includes all commercial vaccine lineages and their
+extensively laboratory-passaged derivatives (Supplementary File S1). The
+dataset contains 20 vaccine-derived genomes in total, the remaining 7
+belonging to the SPPV and GTPV outgroups, where they were retained since
+the outgroup is used only to define the ancestral codon. Second, rare
+variants below 5\% allele frequency were excluded. Sites simultaneously
+polymorphic within LSDV and divergent from the outgroup were counted as
+polymorphism only, never as fixed divergence.
+
+The rationale for the cutoff requires explicit statement, because it is the
+single choice to which $\alpha$ is most sensitive. The framework assumes
+that segregating polymorphism provides a neutral yardstick; slightly
+deleterious non-synonymous mutations violate that assumption, persisting
+transiently at low frequency, inflating $P_n$ and biasing $\alpha$
+downwards. Excluding low-frequency variants is the standard correction
+\citep{fay2001positive, charlesworth2008mcdonald, eyre2009estimating} and
+5\% is the value most commonly applied. We adopted it not by analogy to
+diploid model organisms, whose demographic and mutational regimes differ
+from those of a clonal DNA virus, but because in this dataset the
+low-frequency class carries two further sources of non-neutral signal
+specific to viral archives: residual assembly and consensus-calling error,
+and laboratory passage history. The cutoff was nonetheless treated as a
+parameter and swept across 0\%, 1\%, 2\%, 5\%, 10\% and 15\%, each
+evaluated with and without vaccine genomes in the ingroup, so that
+threshold and passage history can be read independently
+(Table~\ref{tbl_mk_robustness}). Because fixed differences are defined
+against the outgroup rather than against intra-species frequencies, $D_n$
+and $D_s$ are invariant across the sweep.
+
+Codons differing at more than one position were resolved by the
+Nei--Gojobori method, averaging over trajectories lacking nonsense
+mutations; the resulting fractional counts were preserved rather than
+rounded.
+
+Gene counts differ between statistics by construction. The genome-wide
+$\alpha$ uses all 60 orthogroups. The direction-of-selection statistic is
+defined for 41 genes under outgroup-consensus polarization, since 17 carry
+no fixed difference on the LSDV branch and 2 show no polymorphism; the
+signed-rank test runs on the 32 with a non-zero score. The Mantel--Haenszel calculation uses the 56 genes with a non-empty
+contingency table. Significance was assessed by the asymptotic chi-square
+approximation of the CMH test stratified by gene, which avoids the
+aggregation distortion that pooling counts would introduce. $\alpha$ was
+computed as $1 - \mathrm{NI}$.
+
+Confidence intervals were obtained by resampling the 60 orthogroups with
+replacement (10,000 replicates, seed 20260817), re-summing $P_n$, $P_s$,
+$D_n$ and $D_s$ within each replicate and recomputing $\alpha$, reporting
+the 2.5th and 97.5th percentiles. Robins--Breslow--Greenland intervals for
+the Mantel--Haenszel odds ratio were computed on the same per-gene tables
+and transformed as $\alpha = 1 - 1/\mathrm{OR}$. A Wilcoxon signed-rank
+test on per-gene direction-of-selection scores provided an orthogonal,
+non-parametric check independent of the fractional contingency tables.
+Sensitivity analyses excluded SRA-derived assemblies, applied progressive
+masking of gap-containing columns at $>1\%$ and $>5\%$, and excluded
+\textit{OG0000120}.
+
+\subsection*{Recombination-masked McDonald--Kreitman test}
+\label{subsec:masked_mk_methods}
+
+To test whether the adaptive signal depends on polymorphism introgressed by
+recombination, the Gubbins intervals inferred on the Parsnp whole-genome
+core alignment were translated into codon coordinates. The translation
+proceeds in three steps: core-alignment column to \textit{NC\_003027.1}
+genome position, via the reference row of each Parsnp locally collinear
+block located in the core alignment by exact sequence match in forward or
+reverse-complement orientation; genome position to coding sequence and
+codon, by locating each reference CDS in the genome. The translation was
+validated before use. The reference row rebuilt from the block
+coordinates had to reproduce the core alignment's reference row exactly,
+and the blocks had to tile the alignment contiguously from the first column
+with no gaps or overlaps. The computation was not performed if
+either check failed.
+
+We evaluated both a per-genome mask and a union mask. The per-genome mask removes a codon only in the
+genomes listed in the \texttt{taxa} field of the interval covering it,
+which is what the algorithm actually infers. The union mask removes a codon
+from all genomes if any branch carries an interval covering it; this is
+deliberately more aggressive than the inference and is reported as a
+conservative bound. Unmasked control rows were recomputed in the same run
+and had to reproduce the primary estimate exactly.
+
+For comparison, and because it is the analysis a reader might attempt
+first, the ingroup was also partitioned by recombination ancestry into
+genomes with no inferred recombination ($n=133$) and genomes descending
+from the inferred events ($n=94$), and $\alpha$ computed separately for
+each. This partition is reported together with its $P_n$, $P_s$, $D_n$ and
+$D_s$ counts, because those counts are what show it to be uninformative:
+partitioning genomes both removes standing variation and reclassifies
+polymorphism as divergence, whereas masking sites does neither.
+
+Recombination was inferred on the whole-genome core alignment rather than on
+the 60-gene concatenation, because neighbouring genes in a concatenation are
+not physically adjacent and between-gene rate heterogeneity can therefore
+present as recombination.
+
+\subsection*{Branch-specific modelling and artefact detection}
+
+RELAX tested relaxation or intensification of selection intensity with the
+LSDV clade as the test set (472 branches) and the SPPV/GTPV clades as the
+reference set (99 branches), under \texttt{--models Minimal}. aBSREL was
+applied to the ancestral stem branch separating LSDV from the small
+ruminant clades; numerical tolerances were adjusted
+(\texttt{ENV=TOLERATE\_NUMERICAL\_ERRORS=1}) for loci failing baseline
+evaluation.
+
+To prevent false-positive inference from alignment artefacts, significant
+aBSREL hits were subjected to a spatial clustering test. A
+Kolmogorov--Smirnov test assessed whether fixed nucleotide differences were
+uniformly distributed along the gene, and loci with densely clustered
+substitutions ($p<0.05$) coinciding with local gap frequencies above 20\%
+in 20-codon sliding windows were classified as indel-induced artefacts.
+
+\subsection*{Mutational context analysis}
+
+Every within-LSDV polymorphism and every LSDV-branch fixed difference was
+classified by substitution type and dinucleotide context, with expected
+context frequencies derived from the LSDV consensus base composition, to
+test for enrichment of the TC$\rightarrow$TT and GA$\rightarrow$AA
+signatures associated with APOBEC editing.
+
+Fixed non-synonymous substitutions on the LSDV branch and non-synonymous
+polymorphisms segregating within LSDV were additionally classified as
+conservative or radical using a four-category physicochemical grouping of
+the amino acids: nonpolar (A, V, L, I, M, F, W, P, G), polar (S, T, C, Y,
+N, Q), positively charged (K, R, H) and negatively charged (D, E). A
+replacement between two categories was scored as radical and a replacement
+within a category as conservative. The two distributions were compared
+with a two-sided Fisher exact test on the resulting $2 \times 2$ table.
+The per-substitution assignments are given in Supplementary File S4.
+
+\subsection*{Reproducibility and parameter reporting}
+
+All analyses were implemented as a single Nextflow pipeline executed through
+the SLURM executor on a high-performance computing cluster, with a
+version-pinned conda environment per tool family. Every stage reported
+above is defined as a process within the pipeline, so the analysis can be
+re-run end to end from the deposited configuration. For each stage the
+exact command line, process definition, environment specification and
+complete standard output and error logs are deposited in the public
+repository, alongside the intermediate files needed to restart that stage
+independently. Parameters not stated here were left at the defaults of the
+cited version.
+
+Two categories of run-specific output are impractical to tabulate and are
+given in full in the repository: the alignment strategy selected by MAFFT
+under \texttt{--auto} for each orthogroup, and the best-fit substitution
+model selected by ModelFinder for each IQ-TREE partition. The four loci
+requiring the numerical tolerance flag are marked as such in the logs so
+the deviation is auditable.
+
+\bibliography{sample}
+
+\section*{Appendix A. Supplementary material}
+
+\begin{itemize}
+    \item \textbf{Supplementary File S1:} Metadata for the compiled \textit{Capripoxvirus} datasets, in two sheets. \textit{Assembled\_Data} lists accession, organism, isolate, country, host species and platform for publicly deposited assemblies; \textit{Raw\_Data} lists run accession, bases, library strategy, selection, source and layout, platform and model, BioProject, sample name and isolate for raw read datasets, with the merge status of amplicon runs. Together, the two sheets document the compiled assemblies, raw sequencing runs, and amplicon merge status.
+    \item \textbf{Supplementary File S2:} The 30 provenance-exclusive orthogroups, present in genomes assembled here from raw reads and absent from every public assembly in the dataset. Reports per-orthogroup counts and percentages in SRA-assembled versus GenBank genomes, Fisher's exact $p$-values, pan-genome compartments, annotations, and whether each appears in any reported association, together with the matched Heaps' law fit comparison (\textit{heaps\_fit\_comparison}) and trait-by-provenance summary (\textit{trait\_provenance}).
+    \item \textbf{Supplementary File S3:} Functional classification of the 60 core genes used for the constraint comparison, giving for each the product annotation, assigned functional class, and MG94$\times$REV global ratio, together with per-class summaries, Kruskal--Wallis and Holm-corrected pairwise statistics, and the eight manual class overrides.
+    \item \textbf{Supplementary File S4:} The 121 codons carrying a fixed difference on the ancestral LSDV branch, giving orthogroup, codon position, ancestral and derived codon and residue, synonymous status, the radical or conservative classification under the four-category charge and polarity grouping, posterior probability, and ingroup call count; with the per-gene positional clustering tests (gene length, span, exact span probability, Holm-corrected value, window and Kolmogorov--Smirnov statistics and local gap frequency) and the resulting division into nameable and alignment-limited subsets.
+    \item \textbf{Supplementary File S5:} The 60 universal single-copy core orthogroups used for the supermatrix and all selection analyses, giving identifier, LSDV locus tag, protein length, product annotation and Prokka assembly identifier.
+    \item \textbf{Supplementary File S6:} Ancestral gene-content reconstruction: per-branch gain and loss events for all 290 genomes and for the 237 public assemblies alone, with each event's branch, whether it is terminal or internal, the orthogroup concerned and its pan-genome compartment, and the compartment-level tallies quoted in the Results.
+    \item \textbf{Supplementary File S7:} Root inference output: per-rooting log-likelihoods, AU, ELW and RELL weights for the full dataset and each balanced replicate.
+    \item \textbf{Supplementary File S8:} Gubbins output for the 90 recombination blocks, giving for each the ancestral node or terminal taxon, start and end coordinates in the 110,321-bp core alignment, length and SNP count.
+    \item \textbf{Supplementary File S9:} Recombination breakpoint analysis: every breakpoint with its branch label and descendant count, the binned density against a uniform null, the intervals covered by two or more independent blocks, and the seven blocks on the branch entering \texttt{Node\_147}.
+    \item \textbf{Supplementary File S10:} Root ancestral states from the balanced sub-sampling analysis, giving for the full dataset and each of ten replicates the root node, the states retained under MPPA, and the marginal probability of each continent.
+    \item \textbf{Supplementary File S11:} Per-isolate data underlying the temporal signal analysis, giving for each of the 205 dated isolates the genome identifier, collection year, root-to-tip distance and continent.
+    \item \textbf{Supplementary File S12:} Temporal signal power analysis: the per-isolate root-to-tip and collection-date values used, expected substitution counts across a range of substitution rates and time spans, and the power summary containing the date-randomisation $p$-value, residual standard error, minimum detectable slope, and statistical power at both the general poxvirus rate and the published LSDV clade 1.2 rate.
+    \item \textbf{Supplementary File S13:} Per-trait summary across all 19 phenotypes including those with no significant association, reporting positive and negative genome counts, orthogroups with testable variance, the association statistic and corrections applied, counts satisfying each, counts meeting the convergence criterion, and the strongest association with effect size.
+    \item \textbf{Supplementary File S14:} The 92 significant gene--trait associations on the pre-validation gene-call matrix (superseded by the DNA-level audit in Supplementary File S15), giving trait, orthogroup, putative annotation, odds ratio, empirical and Bonferroni-corrected $p$, supportive-to-opposing pair ratio, maximum supporting pairs and pre-validation classification.
+    \item \textbf{Supplementary File S15:} The nucleotide-level presence/absence matrix, the per-orthogroup comparison against the gene-call matrix (genomes gained and lost, and the split between genomes assembled here and public assemblies), and the complete per-trait association results obtained from it.
+    \item \textbf{Supplementary File S16:} Lineage-diagnostic sites: all perfectly diagnostic columns by grouping, those surviving the recombination screen, and the final spaced panel with alignment coordinate, group base and alternative base.
+\end{itemize}
+
+\section*{Funding}
+The authors received no financial support for the research, authorship,
+and/or publication of this article.
+
+\section*{Acknowledgements}
+The authors gratefully acknowledge the logistical support provided by the
+Iran National Science Foundation (INSF) under project number 4033245, which
+greatly facilitated the execution and completion of this research project.
+
+\section*{Author contributions statement}
+
+R. T. Conceptualization, Methodology, Software, Validation, Formal analysis,
+Investigation, Resources, Data curation, Visualization, Project
+administration, Writing -- original draft \& editing.
+S. R. M. Review \& editing.
+A. A. M. Review \& editing.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests
+or personal relationships that could have appeared to influence the work
+reported in this paper.
+
+\section*{Data availability}
+The Nextflow pipeline and its configuration, all analysis code, per-stage
+command lines, conda environment specifications, execution logs, per-stage
+documentation, derived result tables, and supplementary datasets are
+available at
+\url{https://github.com/RaanaT1375/capripoxvirus-pangenome} (release
+v2.1.0) and permanently archived on Zenodo at
+\url{https://doi.org/10.5281/zenodo.24420766}. All raw sequencing reads
+and reference genome assemblies analyzed in this study are publicly
+available in NCBI GenBank and the Sequence Read Archive (SRA), with full
+accession numbers and quality-control curation records provided in
+Supplementary File~S1.
+
+\clearpage
+% ==========================================
+% MAIN FIGURES
+% ==========================================
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{Figure 1.pdf}
+\caption{\textbf{Signatures of adaptive evolution and sensitivity analysis of $\alpha$ in LSDV.}
+(\textbf{A}) McDonald--Kreitman (MK) test on the LSDV branch across 60 single-copy core genes under outgroup-consensus polarization, comparing synonymous ($P_s = 299.5$, $D_s = 83.2$) and non-synonymous ($P_n = 106.5$, $D_n = 74.8$) site counts for intra-species polymorphism ($P$) and inter-species fixed divergence ($D$), yielding $\alpha = 0.604$. The maximum-likelihood polarization reported as the primary estimate in the text ($\alpha = 0.629$) is shown with all other sensitivity analyses in panel \textbf{B}.
+(\textbf{B}) Forest plot summarising sensitivity analyses of $\alpha$ (adaptive fraction of fixed amino-acid differences) across polarization, recombination masking, outgroup choice, alignment gap-masking, and dataset filtering strategies. Circles with error bars denote point estimates and 95\% bootstrap confidence intervals; open diamonds denote analyses for which no bootstrap interval was computed. Point estimates of $\alpha$ and Cochran--Mantel--Haenszel $p$-values (where applicable) are listed on the right.
+(\textbf{C}) Sensitivity of $\alpha$ to minor-allele frequency (MAF) cutoffs (0\%--15\%) under outgroup-consensus polarization with vaccine strains excluded (burgundy circles) versus included (slate-blue squares); shaded ribbons represent 95\% bootstrap confidence intervals, and the vertical dotted line marks the primary 5\% cutoff.}
+\label{Fig4}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth, height=0.7\textheight, keepaspectratio]{Figure 2.pdf}
+\caption{\textbf{Pan-genome architecture and population structure of the \textit{Capripoxvirus} genus.} \textbf{(A)} Presence--absence heatmap of orthologous gene clusters across the 290 curated isolates, ordered by the core phylogeny. \textbf{(B)} Pan-genome and strict core accumulation curves, with pan-genome expansion modelled by Heaps' law. \textbf{(C)} Gene frequency spectrum, showing the dominance of the core backbone ($\ge 99\%$ presence) relative to the depleted shell and cloud compartments. \textbf{(D)} Partitioning of the pan-genome into core ($n=132$), soft-core ($n=10$), shell ($n=14$) and cloud ($n=50$) orthogroups. Thirty of the cloud orthogroups are flagged as provenance-exclusive (Results) and are retained here. \textbf{(E)} Principal component analysis of the accessory binary matrix, resolving non-overlapping LSDV, SPPV and GTPV clusters; axes give the variance explained by the first two components (PC1 = 10.9\%, PC2 = 8.0\%).}
+\label{Fig1}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{Figure 3.png}
+\caption{\textbf{Circular comparative genomic alignment of representative \textit{Capripoxvirus} isolates.} Representative genomes aligned in Proksee against the reference LSDV vaccine strain AF325528.1 (innermost black ring, GC content). Coloured rings give BLASTn identity of query genomes, organised by species and clinical phenotype from inner to outer: wild-type LSDV (dark blue), attenuated LSDV vaccine strains (light blue and grey), wild-type SPPV (maroon and dark purple), attenuated SPPV vaccines (pink), wild-type GTPV (dark green) and attenuated GTPV vaccines (light green and olive). Solid regions indicate identity above 90\%; white gaps indicate divergence or structural deletion relative to the reference. The outermost layer displays coding sequence annotations. Variability is concentrated in the terminal regions, which carry the ankyrin repeat and kelch-like families.}
+\label{Fig2}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth, height=0.65\textheight, keepaspectratio]{Figure 4.pdf}
+\caption{\textbf{Phylogenomic structure, recombination landscape, and population stratification of \textit{Capripoxvirus}.}
+(\textbf{A}) Maximum-likelihood phylogeny of the 60 single-copy core genes inferred with IQ-TREE (1,000 ultrafast bootstrap replicates), drawn rooted on the SPPV/GTPV clade for display; the position of the root is not inferred here but evaluated separately under non-reversible models (Table~\ref{tbl_root}), and the 100\% support at the species split is a property of the unrooted bipartition. Ultrafast bootstrap support values ($\ge 70\%$) are shown numerically at major internal nodes, and solid navy circles denote nodes with $\ge 95\%$ support. Concentric rings from inner to outer represent viral species (LSDV, SPPV and GTPV), Gubbins recombination status (ancestral recombinant, independent recombinant, no major recombination), clinical condition (recombinant, vaccine, wild), and geographic region (Africa, Asia, Europe).
+(\textbf{B}) Spatial distribution of Gubbins-predicted homologous recombination blocks along the 110,321-bp Parsnp core alignment (Gubbins coordinate span 0--110.7 kb, excluding inverted terminal repeats), showing relative recombination density (shaded curve) and individual recombination blocks (navy segments), with significant breakpoint enrichment toward the 3$'$ end.
+(\textbf{C}) Distribution of fastBAPS population structure clusters (Clusters 1--5) across Africa, Asia, and Europe, stratified by recombination status.}
+\label{Fig3}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{Figure 5.pdf}
+\caption{\textbf{Gene-call pan-GWAS associations prior to nucleotide-level validation.}
+(\textbf{A}) Volcano plot of Scoary pan-GWAS associations plotting effect size ($\log_2$ odds ratio) against statistical significance ($-\log_{10}$ Bonferroni-adjusted $p$-value). Points are coloured by phenotype category, and the horizontal dashed line indicates the Bonferroni-adjusted significance threshold ($p = 0.05$). Ringed and labelled points meet the phylogenetic convergence criterion ($\ge 3$ supporting pairs). Points plotted at the right- and left-hand limits correspond to $\text{OR} \to \infty$ (present in all genomes carrying the phenotype) and $\text{OR} = 0$, respectively.
+(\textbf{B}) Presence/absence heatmap of 10 key orthogroups partitioned into orthogroups meeting the gene-call convergence criterion for geography ($n = 6$) and vaccine/clinical-associated loci ($n = 4$). Columns represent genomes split by geographic region and annotated with geography and clinical condition. Subsequent nucleotide-level validation showed that these gene-call associations reflect annotation dropout and assembly provenance rather than biological adaptation (Table~\ref{tbl_dna_gwas}).}
+\label{Fig5}
+\end{figure}
+
+\clearpage
+% ==========================================
+% MAIN TABLES
+% ==========================================
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{|l|l|l|l|c|c|}
+\hline
+\textbf{Orthogroup} & \textbf{Gene / annotation} & \textbf{Function} & \textbf{$\omega_{MG94}$} & \textbf{BUSTED $q$} & \textbf{Status} \\
+\hline
+\multicolumn{6}{|l|}{\textit{Significant episodic signal ($q<0.05$)}} \\
+\hline
+OG0000120 & OX-2-like protein & CD200 homologue & 0.538 & $4.7 \times 10^{-5}$ & Alignment artefact \\
+\hline
+OG0000103 & LSDV114 & Hypothetical protein & 0.284 & $2.6 \times 10^{-2}$ & Episodic \\
+\hline
+OG0000123 & -- & EEV host range protein & 0.279 & $1.4 \times 10^{-3}$ & Episodic \\
+\hline
+OG0000110 & -- & EEV glycoprotein & 0.222 & $3.4 \times 10^{-3}$ & Episodic \\
+\hline
+OG0000116 & -- & Superoxide dismutase precursor & 0.212 & $3.4 \times 10^{-6}$ & Episodic \\
+\hline
+OG0000100 & LSDV110 & Putative DNA helicase & 0.174 & $3.4 \times 10^{-6}$ & Episodic \\
+\hline
+OG0000090 & LSDV099 & Putative transcription factor & 0.111 & $4.1 \times 10^{-2}$ & Episodic \\
+\hline
+OG0000106 & LSDV119 & RNA polymerase subunit & 0.099 & $1.7 \times 10^{-2}$ & Episodic \\
+\hline
+OG0000091 & LSDV100 & Putative IMV membrane protein & 0.058 & $1.7 \times 10^{-2}$ & Episodic \\
+\hline
+OG0000058 & LSDV116 & RNA polymerase subunit & 0.033 & $3.4 \times 10^{-6}$ & Episodic \\
+\hline
+\multicolumn{6}{|l|}{\textit{Highest global ratios, no significant episodic signal}} \\
+\hline
+OG0000067 & LSDVgp021 & Hypothetical protein & 0.791 & $>0.05$ & Relaxed constraint \\
+\hline
+OG0000068 & LSDVgp022 & Hypothetical protein & 0.713 & $>0.05$ & Relaxed constraint \\
+\hline
+OG0000064 & LSDV016 & EGF-like growth factor & 0.568 & $>0.05$ & Relaxed constraint \\
+\hline
+OG0000065 & -- & Anti-apoptotic membrane protein & 0.532 & $>0.05$ & Relaxed constraint \\
+\hline
+\end{tabular}
+\caption{\label{tbl_selection}Evolutionary status of selected \textit{Capripoxvirus} core genes. Global ratios were estimated under the MG94xREV baseline, which ranks loci independently of the unstable tail of the unconstrained model. The signal at \textit{OG0000120} is attributable to a 29-codon unalignable block at the C-terminus rather than to adaptation (Results). Loci carrying the highest global ratios are not those with significant episodic statistics, and several loci under strong global constraint ($\omega_{MG94}<0.10$) nevertheless return significant episodic signals; both patterns are consistent with the episodic statistic responding to local alignment and denominator pathologies in this dataset.}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Analysis} & \textbf{$n$} & \textbf{$P_n$ : $P_s$} & \textbf{$\alpha$} & \textbf{95\% CI} & \textbf{CMH $p$} \\
+\hline
+\multicolumn{6}{|l|}{\textit{(A) Polarization procedure}} \\
+\hline
+Outgroup consensus ($D_n:D_s = 74.8:83.2$) & 227 & 106.5 : 299.5 & 0.604 & 0.33 -- 0.75 & 0.0090 \\
+\hline
+ML ancestral state, PP $\ge 0.90$ (primary; $D_n:D_s = 69.8:67.2$) & 227 & 146.0 : 379.0 & \textbf{0.629} & 0.26 -- 0.77 & 0.0090 \\
+\hline
+\quad PP $\ge 0.50$, 100.0\% of sites ($D_n:D_s = 107.9:102.1$) & 227 & 156.0 : 431.0 & 0.658 & -- & $6.7\times10^{-5}$ \\
+\hline
+\quad PP $\ge 0.95$, 97.9\% of sites ($D_n:D_s = 51.8:42.2$) & 227 & 137.0 : 359.0 & 0.688 & -- & 0.026 \\
+\hline
+\quad PP $\ge 0.99$, 94.8\% of sites ($D_n:D_s = 28.2:12.8$) & 227 & 111.5 : 291.5 & 0.827 & -- & 0.714 \\
+\hline
+ML ancestral state, stem edge only (PP $\ge 0.90$; $D_n:D_s = 81.8:115.2$) & 227 & 146.0 : 379.0 & 0.457 & -- & 0.034 \\
+\hline
+\multicolumn{6}{|l|}{\textit{(B) Recombination: site masking vs.\ genome partitioning (ML polarization, PP $\ge 0.90$)}} \\
+\hline
+Per-genome recombination mask & 227 & 116.0 : 299.0 & 0.588 & -- & 0.0096 \\
+\hline
+Union mask, all branches & 227 & 74.0 : 215.0 & 0.454 & -- & 0.043 \\
+\hline
+Non-recombinant genomes only & 133 & 29.7 : 39.3 & $-0.104$ & -- & 0.914 \\
+\hline
+Recombinant-descended only & 94 & 91.0 : 206.0 & 0.522 & -- & 0.028 \\
+\hline
+\multicolumn{6}{|l|}{\textit{(C) Outgroup, dataset and alignment}} \\
+\hline
+Unpolarized vs.\ GTPV, no vaccine & 227 & -- & 0.540 & 0.35 -- 0.66 & -- \\
+\hline
+Unpolarized vs.\ SPPV, no vaccine & 227 & -- & 0.491 & 0.32 -- 0.61 & -- \\
+\hline
+Gap masking $>5\%$ & 227 & -- & 0.577 & 0.29 -- 0.72 & -- \\
+\hline
+Gap masking $>1\%$ & 227 & -- & 0.570 & 0.28 -- 0.72 & -- \\
+\hline
+Excluding \textit{OG0000120} (ML polarization) & 227 & -- & 0.505 & -- & 0.0023 \\
+\hline
+Vaccine strains included, vs.\ GTPV & 240 & -- & 0.435 & 0.12 -- 0.62 & -- \\
+\hline
+Vaccine strains included, vs.\ SPPV & 240 & -- & 0.393 & 0.12 -- 0.57 & -- \\
+\hline
+\multicolumn{6}{|l|}{\textit{(D) Minor-allele cutoff sweep, outgroup-consensus polarization ($D_n = 74.8$, $D_s = 83.2$ throughout)}} \\
+\hline
+Cutoff 0\%, vaccine excluded & 227 & 231.5 : 355.5 & 0.275 & $-0.31$ -- 0.55 & 0.636 \\
+\hline
+Cutoff 1\%, vaccine excluded & 227 & 156.2 : 315.8 & 0.449 & 0.01 -- 0.66 & 0.045 \\
+\hline
+Cutoff 2\%, vaccine excluded & 227 & 149.2 : 313.8 & 0.471 & 0.04 -- 0.68 & 0.030 \\
+\hline
+Cutoff 5\%, vaccine excluded & 227 & 106.5 : 299.5 & 0.604 & 0.33 -- 0.75 & 0.0090 \\
+\hline
+Cutoff 10\%, vaccine excluded & 227 & 98.5 : 280.5 & 0.609 & 0.34 -- 0.75 & 0.011 \\
+\hline
+Cutoff 15\%, vaccine excluded & 227 & 69.5 : 174.5 & 0.556 & 0.25 -- 0.72 & 0.0078 \\
+\hline
+Cutoff 0\%, vaccine included & 240 & 233.5 : 356.5 & 0.271 & $-0.32$ -- 0.55 & 0.661 \\
+\hline
+Cutoff 1\%, vaccine included & 240 & 157.2 : 315.8 & 0.446 & $0.00$ -- 0.66 & 0.050 \\
+\hline
+Cutoff 2\%, vaccine included & 240 & 149.2 : 314.8 & 0.472 & 0.04 -- 0.68 & 0.029 \\
+\hline
+Cutoff 5\%, vaccine included & 240 & 139.0 : 307.0 & 0.496 & 0.07 -- 0.70 & 0.014 \\
+\hline
+Cutoff 10\%, vaccine included & 240 & 105.5 : 299.5 & 0.608 & 0.34 -- 0.75 & 0.0082 \\
+\hline
+Cutoff 15\%, vaccine included & 240 & 69.5 : 174.5 & 0.556 & 0.25 -- 0.72 & 0.0078 \\
+\hline
+\end{tabular}
+\caption{\label{tbl_mk_robustness}\textbf{Robustness of the McDonald--Kreitman estimate of adaptive fixed amino-acid differences ($\alpha$).} Section (A) compares the two polarization procedures; maximum-likelihood ancestral-state reconstruction (primary estimate, shown in bold) assigns a confident ancestral codon at 98.8\% of sites against 88.9\% under the outgroup-consensus rule, and the two estimates agree within a fraction of the interval width. The indented rows sweep the posterior-probability threshold of the reconstruction and report every value obtained, including $PP \ge 0.99$, at which $\alpha$ is highest but the test is no longer significant because synonymous divergence has collapsed to $D_s = 12.8$; the final row of the section gives the more conservative estimator that counts divergence only along the stem edge, between the reconstructed outgroup ancestor and the reconstructed LSDV ancestor. Section (B) contrasts masking recombinant sites, which retains every genome (with the unmasked control reproducing $\alpha = 0.629$), with partitioning genomes by recombination ancestry, which does not: the partition removes nearly 90\% of synonymous polymorphism and reclassifies polymorphic sites as divergence, which is why $D_n$ and $D_s$ rise to 108.8 and 159.2 in the non-recombinant row, and why that row is not evidence against the masked result. Section (C) varies outgroup, dataset filtering, gap-masking threshold and the orthogroup whose aBSREL signal proved artefactual. Section (D) sweeps the minor-allele cutoff under outgroup-consensus polarization (matching Figure~\ref{Fig4}C) with vaccine-derived genomes excluded and included; because fixed differences are defined against the outgroup consensus rather than intra-species frequencies, $D_n$ and $D_s$ are invariant throughout, so the sweep isolates the effect of the threshold on polymorphism. The estimate is positive and significant at every cutoff from 1\% to 15\%; only the unfiltered analysis is unstable, and the loss of synonymous polymorphism at 15\% marks the practical upper limit. Intervals are 2.5th and 97.5th percentiles from 10,000 resamples of the 60 orthogroups (seed 20260817). The bold value marks the primary estimate.}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Root placement} & \textbf{$\ln L$} & \textbf{$\Delta \ln L$} & \textbf{RELL} & \textbf{ELW} & \textbf{AU $p$} \\
+\hline
+\multicolumn{6}{|l|}{\textit{(A) Full dataset, unrestricted non-reversible model}} \\
+\hline
+LSDV basal (LSDV $|$ SPPV+GTPV) & $-92{,}012.621$ & 0.0000 & 0.9370 & 0.8940 & 1.0000 \\
+\hline
+SPPV basal (SPPV $|$ LSDV+GTPV) & $-92{,}017.995$ & 5.3740 & 0.0293 & 0.0529 & 0.0680 \\
+\hline
+GTPV basal (GTPV $|$ LSDV+SPPV) & $-92{,}017.986$ & 5.3655 & 0.0333 & 0.0530 & 0.0665 \\
+\hline
+\multicolumn{6}{|l|}{\textit{(B) Balanced sub-sampling, 10 replicates}} \\
+\hline
+LSDV basal best-supported & -- & -- & -- & 0.916 (mean) & 1.000 (mean) \\
+\hline
+\multicolumn{6}{|l|}{Replicates recovering LSDV basal as best: 10 of 10} \\
+\hline
+\multicolumn{6}{|l|}{Replicates in which an alternative remained in the 95\% confidence set: 4 of 10 (SPPV: 4; GTPV: 3)} \\
+\hline
+\end{tabular}
+\caption{\label{tbl_root}\textbf{Position of the \textit{Capripoxvirus} root inferred without an outgroup.} Three candidate rootings of the 60-gene nucleotide supermatrix were optimised under the unrestricted non-reversible model with topology fixed, and compared by RELL weights, expected-likelihood weights (ELW) and the approximately unbiased (AU) test with 10,000 resamples. Section (B) repeats the comparison on ten replicates balanced across the three species by random subsampling without replacement. The preferred rooting is the one conventionally assumed in the literature by outgroup designation; it is here supported by evidence internal to the ingroup. Neither alternative is excluded at the 5\% level, so this is a preference rather than a resolution. Per-replicate values are given in Supplementary File S7.}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{|p{0.16\linewidth}|p{0.17\linewidth}|p{0.21\linewidth}|c|p{0.30\linewidth}|}
+\hline
+\textbf{Established nomenclature} & \textbf{Historical phenotype} & \textbf{Present study} & \textbf{Genomes ($n$)} & \textbf{Characteristics in current framework} \\
+\hline
+Cluster 1.1 & Neethling / vaccines & Vaccine basal lineages & 13 & Attenuated commercial vaccine strains and laboratory-passaged derivatives. A phenotypic annotation distributed across the fastBAPS clusters below, not a separate partition. \\
+\hline
+Cluster 1.2 & Classical wild type & fastBAPS cluster 5 & 139 & Clonally evolving Eurasian backbone; no major recombination footprint. \\
+\hline
+Cluster 2.x (2.1--2.6) & Recombinant vaccine-like & fastBAPS clusters 1 \& 4 & 101 & Ancestral recombinant clade (100 descendants of \texttt{Node\_147}) plus one independent recombinant; bifurcated into Asia and Africa. \\
+\hline
+\end{tabular}
+\caption{\label{tbl_nomenclature_crosswalk}Crosswalk between established LSDV nomenclature and the genetic clusters identified here. The two fastBAPS rows partition the 240 LSDV genomes exhaustively ($139 + 101$). The 13 vaccine genomes of the first row are a phenotypic annotation distributed across those clusters and are therefore not additive with them. The remaining 50 genomes of the 290-genome dataset are SPPV (fastBAPS cluster 2, $n=34$) and GTPV (cluster 3, $n=16$).}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Dataset subset} & \textbf{$n$} & \textbf{Slope (rate)} & \textbf{$R^2$} & \textbf{$p$} \\
+\hline
+All LSDV isolates & 205 & $-4.87 \times 10^{-5}$ & 0.111 & $<0.001$ \\
+\hline
+Excluding vaccine strains & 195 & $-4.57 \times 10^{-5}$ & 0.084 & $<0.001$ \\
+\hline
+Excluding vaccine \& recombinants & 185 & $-4.77 \times 10^{-5}$ & 0.121 & $<0.001$ \\
+\hline
+Post-2000 epoch only & 185 & $-5.40 \times 10^{-6}$ & $<0.001$ & 0.887 \\
+\hline
+Post-2000, excluding vaccines & 180 & $-4.13 \times 10^{-7}$ & $<0.001$ & 0.991 \\
+\hline
+\end{tabular}
+\caption{\label{tbl_temporal}Root-to-tip regression for the LSDV lineage. Excluding vaccine and recombinant strains does not resolve the negative slope; restricting the analysis to the post-2000 epoch, the only period with pan-continental sampling, removes its significance. Subset sizes refer to the 205 LSDV isolates carrying high-confidence collection dates, not to the full 240-genome LSDV set.}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{|l|l|c|c|c|c|l|}
+\hline
+\textbf{Orthogroup} & \textbf{Trait} & \textbf{Annotated in} & \textbf{Present at} & \textbf{Our} & \textbf{Public} & \textbf{Outcome on the} \\
+ & & \textbf{($n$ genomes)} & \textbf{DNA level} & \textbf{($n$=53)} & \textbf{($n$=237)} & \textbf{DNA-level matrix} \\
+\hline
+\multicolumn{7}{|l|}{\textit{(A) The seven convergent associations from the gene-call matrix, re-tested}} \\
+\hline
+OG0000157 & Asia & 26 & 289 & 53 & 236 & no variance to test \\
+\hline
+OG0000154 & Europe & 114 & 289 & 53 & 236 & no variance to test \\
+\hline
+OG0000152 & Vaccine & 91 & 269 & 51 & 218 & no variance to test \\
+\hline
+OG0000156 & Africa & 16 & 1 & 1 & 0 & below testable frequency \\
+\hline
+OG0000159 & Africa & 19 & 20 & 20 & 0 & no longer significant \\
+\hline
+OG0000161 & Africa & 16 & 17 & 17 & 0 & no longer significant \\
+\hline
+OG0000155 & Asia & 48 & 49 & 0 & 49 & still convergent \\
+\hline
+\multicolumn{7}{|l|}{\textit{(B) The six convergent associations on the DNA-level matrix}} \\
+\hline
+OG0000168 & Africa & 9 & 17 & 17 & 0 & provenance-segregated \\
+\hline
+OG0000179 & Africa & 4 & 18 & 18 & 0 & provenance-segregated \\
+\hline
+OG0000184 & Africa & 3 & 22 & 22 & 0 & provenance-segregated \\
+\hline
+OG0000196 & Africa & 2 & 19 & 19 & 0 & provenance-segregated \\
+\hline
+OG0000155 & Asia & 48 & 49 & 0 & 49 & provenance-segregated \\
+\hline
+OG0000155 & Recombinant & 48 & 49 & 0 & 49 & provenance-segregated \\
+\hline
+\multicolumn{7}{|l|}{\textit{(C) Largest annotation dropouts across all 206 orthogroups}} \\
+\hline
+OG0000204 & -- & 1 & 290 & 53 & 237 & +289 genomes \\
+\hline
+OG0000195 & -- & 2 & 290 & 53 & 237 & +288 genomes \\
+\hline
+OG0000202 & -- & 2 & 290 & 53 & 237 & +288 genomes \\
+\hline
+OG0000167 & -- & 11 & 290 & 53 & 237 & +279 genomes \\
+\hline
+OG0000153 & -- & 150 & 288 & 51 & 237 & +139 gained ($-1$ lost) \\
+\hline
+OG0000151 & -- & 156 & 288 & 51 & 237 & +134 gained ($-2$ lost) \\
+\hline
+\end{tabular}
+\caption{\label{tbl_dna_gwas}\textbf{Pan-genome-wide association on gene calls and on sequence.} ``Annotated in'' is the number of genomes in which the orthogroup was called by the annotation pipeline and therefore scored present in the matrix used for the primary analysis; ``present at DNA level'' is the number in which its representative protein is found by \textit{tblastn} at $\ge 80\%$ query coverage and $\ge 80\%$ identity. ``Our'' and ``Public'' partition the DNA-level count between the 53 genomes assembled here from raw reads and the 237 retrieved as public assemblies. Section (A) shows that four of the seven associations obtained from gene calls lose all testable variance once the sequence is searched: three are recovered in 269--290 of 290 genomes, and \textit{OG0000156} fails in the opposite direction, being recovered at the nucleotide level in a single genome; section (B) that every association surviving on the corrected matrix is perfectly segregated by assembly provenance, in one direction for the four African orthogroups and in the other for \textit{OG0000155}; section (C) that the discrepancy is systematic, with 25 orthogroups gaining 50 or more genomes. No biological association is reported from this analysis. Full per-trait results for both matrices are in Supplementary Files S14 and S15.}
+\end{table}
+
+\clearpage
+% ==========================================
+% SUPPLEMENTARY FIGURES AND TABLES
+% ==========================================
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\section*{Supplementary Figures and Tables}
+
+\noindent The following support the analyses in the main text and are
+referenced there as Supplementary Figures S1--S5 and Supplementary Table
+S1. Supplementary data files S1--S16 are described in Appendix A.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{Supplementary Figure S1.pdf}
+\caption{\textbf{Geographic distribution and species composition of the initial \textit{Capripoxvirus} dataset.} Origin of the 336 genomes curated across 45 countries in Africa, Europe and Asia. Pie charts are centred on the country of isolation with radius proportional to the number of genomes. Colours indicate species: navy for LSDV, burgundy for SPPV, gold for GTPV. The map shows the dataset before the structural quality control that yielded the final 290 isolates.}
+\label{SFig1}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{Supplementary Figure S2.pdf}
+\caption{\textbf{Empirical determination of pan-genomic quality control thresholds.} \textbf{(A)} Distribution of proteome contamination, as the percentage of proteins unmapped against the viral reference; the dashed line marks the 20\% exclusion cutoff, placed at a gap in the distribution. \textbf{(B)} Distribution of assembly fragmentation, as the number of missing near-core genes per genome; the dashed line marks the completeness threshold of nine missing genes. \textbf{(C)} Two-dimensional quality landscape combining purity and completeness, with threshold lines defining the retention quadrant. Points are individual genomes, coloured to distinguish the 290 retained genomes (navy) from those excluded for fragmentation (gold, $n=10$) and contamination (burgundy, $n=32$); the four chimeric assemblies were excluded separately via \texttt{SampleName} auditing.}
+\label{SFig2}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{Supplementary Figure S3.pdf}
+\caption{\textbf{Evolutionary landscape of the \textit{Capripoxvirus} core genome.} Dynamics across the 60 universal single-copy core genes, coloured by trajectory: purifying selection (navy), significant episodic signal (burgundy), and relaxed constraint (olive).
+\textit{OG0000120} (OX-2-like protein, CD200 homologue) is an outlier on both axes, but the spatial clustering analysis attributes this to a local alignment artefact. Essential replication machinery such as \textit{OG0000058} (RNA polymerase) and \textit{OG0000100} (DNA helicase) shows strong global constraint ($\omega_{MG94}<0.10$) alongside significant episodic statistics, a combination discussed in the Results.}
+\label{SFig5}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{Supplementary Figure S4.pdf}
+\caption{\textbf{Phylogeographic ancestral state reconstruction.} The recombination-filtered maximum-likelihood phylogeny was used to infer intercontinental transitions. The outer ring gives the recorded origin of terminal taxa: Africa (dark green), Asia (cream), Europe (brown). Pie charts at internal nodes give the marginal posterior probabilities of ancestral states under an F81-like continuous-time Markov model; multi-coloured charts mark ambiguous nodes. The deep nodes of this reconstruction are not stable under balanced continental subsampling and the ancestral state of the genus is not inferred (Results).}
+\label{SFig3}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{Supplementary Figure S5.pdf}
+\caption{\textbf{Root-to-tip regression for the LSDV lineage.} Genetic distance from the root to each terminal node against year of collection, coloured by continent. Pre-2000 isolates originate exclusively from Africa and post-2000 isolates predominantly from Eurasia, so date and continent are confounded. This sampling structure drives the negative regression slope and indicates the absence of a temporal signal usable for time-calibrated inference.}
+\label{SFig4}
+\end{figure}
+
+\clearpage
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{|l|l|l|l|l|l|}
+\hline
+\textbf{Species} & \textbf{Primary host} & \textbf{Wildlife hosts} & \textbf{Assembled} & \textbf{Raw reads} & \textbf{Total} \\
+\hline
+LSDV & Cattle, buffalo & Springbok ($n=3$), giraffe ($n=1$) & 192 & 88 & 280 \\
+\hline
+SPPV & Sheep & -- & 34 & 3 & 37 \\
+\hline
+GTPV & Goat & -- & 16 & 3 & 19 \\
+\hline
+\textbf{Total} & -- & -- & \textbf{242} & \textbf{94} & \textbf{336} \\
+\hline
+\end{tabular}
+\caption{\label{tblS1}Taxonomic, host and data-type composition of the initial collection before structural filtering ($n=336$). Wildlife isolates represent spillover into springbok (\textit{Antidorcas marsupialis}) and giraffe (\textit{Giraffa camelopardalis}). Structural quality control (Supplementary Figure~\ref{SFig2}) reduced the collection to the 290 genomes used for all evolutionary inference (240 LSDV, 34 SPPV, 16 GTPV).}
+\end{table}
+
+\end{document}

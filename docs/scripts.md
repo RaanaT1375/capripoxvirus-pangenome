@@ -56,5 +56,6 @@ A full run on the archived samplesheet should return:
 | Recombination blocks | 90 |
 | r/m | 0.13 |
 | fastBAPS clusters | 5 |
-| Significant gene-trait pairs | 92 across 16 traits, 18 orthogroups |
-| Polarised alpha | 0.604 (95% CI 0.33-0.75) |
+| Significant gene-trait pairs (gene calls, pre-validation) | 92 across 16 traits, 18 orthogroups; none survives nucleotide-level validation as a biological association |
+| Polarised alpha (primary, ML ancestral state) | 0.629 (95% CI 0.26-0.77) |
+| Polarised alpha (outgroup consensus) | 0.604 (95% CI 0.33-0.75) |

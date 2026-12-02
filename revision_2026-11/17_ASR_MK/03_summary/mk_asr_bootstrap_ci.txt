@@ -1,0 +1,3 @@
+n_replicates	10000
+lower_2.5	0.2562
+upper_97.5	0.7682

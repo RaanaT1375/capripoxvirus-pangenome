@@ -1,5 +1,9 @@
 # Caveats and interpretive limits
 
+> Several entries below were written before the November 2026 revision and are
+> superseded by it; see `../revision_2026-11/README.md` and the manuscript. The
+> manuscript defines every published value.
+
 Every constraint on how the results in this repository may be read, collected
 in one place. Each entry names the stage it applies to.
 
@@ -16,8 +20,11 @@ non-viral sequence). Removing the SRA half changes α by 0.002, so it is not
 a source of bias for stage 14, but no population-level STR catalogue was
 attempted for this reason.
 
-**Vaccine strains.** 20 culture-passaged vaccine strains carry private
-non-synonymous variants. They are excluded from the primary MK analysis.
+**Vaccine strains.** The dataset contains 20 culture-passaged vaccine-derived
+genomes, 13 of them LSDV. The 13 LSDV ones carry private non-synonymous
+variants and are excluded from the MK ingroup, leaving 227 field isolates; the
+remaining 7 belong to the SPPV and GTPV outgroups and are retained, since the
+outgroup is used only to define the ancestral codon.
 Including them lowers α and introduces a spurious dependence on the
 frequency cutoff.
 
