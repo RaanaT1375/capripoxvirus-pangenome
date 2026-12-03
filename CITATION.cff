@@ -14,7 +14,7 @@ authors:
     family-names: Rashidi Monfared
 repository-code: https://github.com/RaanaT1375/capripoxvirus-pangenome
 license: MIT
-version: 2.2.1
+version: 2.3.0
 doi: 10.5281/zenodo.24761255
 keywords:
   - pangenomics

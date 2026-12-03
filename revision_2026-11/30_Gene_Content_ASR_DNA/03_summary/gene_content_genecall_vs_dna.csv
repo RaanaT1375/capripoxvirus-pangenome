@@ -1,0 +1,9 @@
+dataset,pangenome_class,n_orthogroups_genecall,gains_genecall,losses_genecall,gain_terminal_genecall,pct_gains_terminal_genecall,n_orthogroups_dna,gains_dna,losses_dna,gain_terminal_dna,pct_gains_terminal_dna,delta_pct_terminal
+all290,cloud,50,228,11,205,89.9,29,320,2,305,95.3,5.4
+all290,core,132,0,23,0,,139,0,55,0,,
+all290,shell,14,91,115,51,56.0,18,59,136,35,59.3,3.3
+all290,soft_core,10,4,39,1,25.0,14,1,41,1,100.0,75.0
+genbank237,cloud,20,49,11,37,75.5,3,4,2,2,50.0,-25.5
+genbank237,core,132,0,16,0,,145,0,18,0,,
+genbank237,shell,14,65,87,37,56.9,18,47,101,24,51.1,-5.8
+genbank237,soft_core,10,5,32,1,20.0,8,1,17,1,100.0,80.0

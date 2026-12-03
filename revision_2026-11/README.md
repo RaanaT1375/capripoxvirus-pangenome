@@ -102,11 +102,19 @@ a loss, terminal or internal.
 | soft-core | 4 | 39 | 25.0 |
 | core | 0 | 23 | — |
 
-The accessory compartment is dominated by gains, and those gains sit almost
-entirely on terminal branches — the manuscript's statement now rests on
-evidence rather than on the frequency distribution. The reconstruction is
-repeated on the 237 GenBank genomes alone, where the pattern survives
-(49 gains vs 11 losses, 75.5 % terminal).
+On this matrix the accessory compartment is dominated by gains, and those
+gains sit almost entirely on terminal branches. The reconstruction is repeated
+on the 237 GenBank genomes alone, where the same pattern appears (49 gains
+against 11 losses, 75.5 % terminal).
+
+**This result does not survive validation and is not the basis of any claim in
+the manuscript.** It is computed on the gene-call matrix, which stage 20 and
+stage 27 show to carry systematic annotation dropout, and that error enters a
+gain–loss reconstruction as spurious terminal gains in the low-frequency
+compartment. Stage 30 repeats the reconstruction on the nucleotide-level
+matrix and the pattern collapses. See
+[`30_Gene_Content_ASR_DNA`](30_Gene_Content_ASR_DNA) for the corrected
+analysis and the conclusion actually reported.
 
 ### 19 — Sequence provenance as a confounder
 
@@ -209,3 +217,52 @@ other species.
 | R2 #4 — branch support on Figure 3 | 21 | caption/tree ambiguity resolved first |
 | R1 — refocus on H3/H4, shorten | — | manuscript restructuring, no new analysis |
 | editor — overstated conclusions, limitations | 19 | provenance audit |
+
+### 30 — Ancestral gene-content reconstruction on the nucleotide-level matrix
+
+Stage 18 reconstructed ancestral gene content on the gene-call
+presence/absence matrix. Stages 20 and 27 then showed that this matrix
+understates gene content systematically: across the 206 orthogroups, total
+presences rise by 10.2 % when the same genomes are searched with `tblastn`,
+and 25 orthogroups gain 50 or more genomes.
+
+That error has a direction which bears directly on stage 18. A gene present in
+every genome but called by the annotation pipeline in only one enters the
+reconstruction as a single terminal gain in the cloud compartment, which is the
+mirror image of the terminal-only loss stage 18 observes in the strict core.
+
+This stage repeats stage 18 with the matrix as the only difference: same
+topology, same `GTR2+FO` binary model, same compartment thresholds, same event
+classification, same two datasets.
+
+| dataset | class | n orthogroups | gains | losses | % gains terminal |
+|---|---|---|---|---|---|
+| all 290 | cloud | 29 | 320 | 2 | 95.3 |
+| all 290 | shell | 18 | 59 | 136 | 59.3 |
+| all 290 | soft-core | 14 | 1 | 41 | — |
+| all 290 | core | 139 | 0 | 55 | — |
+| 237 public | cloud | 3 | 4 | 2 | 50.0 |
+| 237 public | shell | 18 | 47 | 101 | 51.1 |
+| 237 public | soft-core | 8 | 1 | 17 | — |
+| 237 public | core | 145 | 0 | 18 | — |
+
+The terminal excess among cloud gains does not reflect gene acquisition:
+
+- Across all 290 genomes the cloud falls from 50 orthogroups to 29, of which
+  26 are the provenance-exclusive set, and those 26 contribute 303 of the 305
+  terminal gains.
+- Of the 50 orthogroups assigned to the cloud by gene calls, 14 are present in
+  at least 99 % of genomes once the assemblies are searched by sequence, five
+  fall in the shell and two are not recovered at all.
+- In the conservative public-assembly run the cloud reduces from 20
+  orthogroups to three, carrying four inferred gains in total, which supports
+  no quantitative statement.
+
+The manuscript therefore reports the comparison as a methodological result: a
+gain–loss reconstruction inherits the error structure of the matrix it is
+given, and the tempo of gene acquisition in this genus cannot be estimated
+from archival assemblies of heterogeneous provenance. No claim of recent,
+lineage-restricted gene acquisition is made.
+
+Both reconstructions, on both datasets, are in Supplementary File S6.
+

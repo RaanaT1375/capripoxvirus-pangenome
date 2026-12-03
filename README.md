@@ -64,7 +64,7 @@ nextflow run RaanaT1375/capripoxvirus-pangenome \
 | `manuscript/` | The figures, LaTeX source and compiled PDF of the revised manuscript, numbered exactly as in the paper |
 | `supplementary_files/` | The 16 supplementary data files cited in the text, in order of first citation |
 | `main.nf`, `modules/`, `subworkflows/`, `conf/`, `env/`, `bin/` | The Nextflow pipeline, for re-running the analysis on new data |
-| `revision_2026-11/` | Analyses added during the November 2026 revision: ML-polarized and recombination-masked MK tests, ancestral gene-content reconstruction, outgroup-free rooting, nucleotide-level validation of the presence/absence matrix, temporal power analysis |
+| `revision_2026-11/` | Analyses added during the November 2026 revision: ML-polarized and recombination-masked MK tests, ancestral gene-content reconstruction, outgroup-free rooting, nucleotide-level validation of the presence/absence matrix, ancestral gene-content reconstruction on both the gene-call and the nucleotide-level matrices, temporal power analysis |
 | `analysis/` | The original stage-by-stage run, preserved as a provenance record |
 | `figures/` | Plotting code, intermediate panels and the workflow graphic |
 | `docs/` | Pipeline documentation and caveats |

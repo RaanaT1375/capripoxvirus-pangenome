@@ -334,8 +334,8 @@ implication that any individual locus is under positive selection; the preceding
 
 \subsubsection*{Polarization by ancestral state reconstruction}
 Because contemporary polymorphism and ancestral divergence must be
-separated for an MK test, and because the outgroup consensus used in our
-initial analysis discards every site where the two outgroup species differ,
+separated for an MK test, and because an outgroup consensus discards every
+site at which the two outgroup species differ,
 ancestral codons were reconstructed by maximum likelihood. Each per-gene
 tree was rooted on the SPPV+GTPV clade and ancestral states inferred under
 GTR+F+G4, retaining a site only where every position of the ancestral codon
@@ -545,16 +545,13 @@ The \textit{Capripoxvirus} pan-genome comprises 206 orthogroups
 for 132 orthogroups (64.1\%) and the soft-core (95--99\%) for 10 (4.9\%), so
 the extended core covers 69.0\% of the repertoire. The shell (15--95\%)
 holds 14 orthogroups (6.8\%) and the cloud ($<15\%$) 50 (24.3\%). The
-frequency spectrum is U-shaped with a depleted shell. We do not infer gene-gain dynamics from this distribution alone: as detailed
-below, ancestral gene-content reconstruction places the vast majority of
-inferred cloud gains on terminal branches (37/49 [75.5\%] across the 237
-public assemblies; 205/228 [89.9\%] across all 290 genomes), compared with
-intermediate terminal fractions in the shell (37/65 [56.9\%] public-only;
-51/91 [56.0\%] full dataset), whereas the soft core carries too few inferred
-gains (1/5 [20.0\%] public-only; 1/4 [25.0\%] full dataset) for quantitative
-rate comparison and is instead dominated by net loss. It is this phylogenetic
-turnover pattern, not the static frequency spectrum, that indicates recent
-and lineage-restricted cloud gains. Thirty of the 50 cloud
+frequency spectrum is U-shaped with a depleted shell. No gene-gain dynamics
+are inferred from this distribution: the frequency of an orthogroup across
+sampled genomes records neither the timing nor the direction of its
+acquisition. We therefore reconstructed ancestral gene content explicitly,
+on both the gene-call matrix and the nucleotide-level matrix, and report
+below that the two disagree and that the question is not resolvable in this
+dataset. Thirty of the 50 cloud
 orthogroups are the provenance-exclusive set described above; excluding them
 would leave 176 orthogroups with a 75.0\% strict core and would not change
 any conclusion drawn here, since every selection and phylogenomic analysis
@@ -600,49 +597,62 @@ imposed by the requirement for unambiguous one-to-one orthology.
 
 Principal component analysis of the accessory binary matrix resolved
 non-overlapping LSDV, SPPV and GTPV clusters on the first two components
-(10.9\% and 8.0\% of variance; Figure~\ref{Fig1}E). Ancestral reconstruction
-of gene content over the core phylogeny separates the compartments cleanly
-(Supplementary File S6).
-Restricting the reconstruction to the 237 public assemblies, which carry 176
-of the 206 orthogroups and so exclude the provenance-exclusive fraction
-entirely, the cloud compartment accumulates 49 inferred gains against 11
-losses, with 37 of 49 gains (75.5\%) falling on terminal branches. The soft
-core shows the reverse, 5 gains against 32 losses (1 of 5 gains terminal,
-20.0\%, too few for a quantitative terminal-rate claim), and the shell is
-intermediate (65 gains against 87 losses, 37/65 [56.9\%] terminal).
-Cloud families are therefore short-lived, lineage-restricted acquisitions,
-not an ancestral repertoire being eroded, while the soft core is
-being eroded, which is the pattern we describe for SPPV and GTPV below.
+(10.9\% and 8.0\% of variance; Figure~\ref{Fig1}E). Ancestral gene content
+was then reconstructed over the core phylogeny under a binary gain--loss
+model, first on the gene-call matrix and then, under identical settings, on
+the nucleotide-level matrix described below (Supplementary File S6).
 
-Over all 290 genomes the same reconstruction returns 228 cloud gains against
-11 losses (205/228 [89.9\%] terminal), 91 shell gains against 115 losses
-(51/91 [56.0\%] terminal), and 4 soft-core gains against 39 losses (1/4
-[25.0\%] terminal), and we report the public-assembly figures in
-preference because all 30 provenance-exclusive orthogroups lie in the cloud
-and inflate precisely this statistic: an orthogroup called in a scattered
-subset of the assemblies generated here appears as many independent terminal
-gains. The direction of the result is identical in both, which is why we
-regard it as robust; the magnitude is not, and the conservative figure is
-the one quoted above. One further feature of the reconstruction is
-diagnostic, not evolutionary: the strict core, defined by presence in
-at least 99\% of genomes, registers no gains but 23 losses, 22 of them on
-terminal branches. Terminal-only loss in a compartment defined as near
-universal is per-genome dropout, not gene loss, and it corroborates from an
-independent direction the annotation dropout quantified below.
+On the gene-call matrix the accessory compartment appears to turn over
+rapidly on short branches. Restricting the reconstruction to the 237 public
+assemblies, which carry 176 of the 206 orthogroups and so exclude the
+provenance-exclusive fraction entirely, the cloud compartment accumulates 49
+inferred gains against 11 losses, with 37 of 49 gains (75.5\%) on terminal
+branches; the shell is intermediate (65 gains against 87 losses, 37/65
+[56.9\%] terminal) and the soft core is dominated by net loss (5 gains
+against 32 losses). Over all 290 genomes the same reconstruction returns 228
+cloud gains against 11 losses (205/228 [89.9\%] terminal), 91 shell gains
+against 115 losses (51/91 [56.0\%] terminal) and 4 soft-core gains against 39
+losses. The public-assembly figures are the conservative ones, because all 30
+provenance-exclusive orthogroups lie in the cloud and an orthogroup called in
+a scattered subset of the assemblies generated here appears as many
+independent terminal gains.
 
-That observation also bounds the reconstruction itself. It was run on the
-gene-call matrix, and the nucleotide-level audit reported below shows that
-this matrix carries systematic annotation dropout: a gene present in every
-genome but called in one of them enters the reconstruction as a terminal
-gain in the cloud compartment, which is the same error that produces
-terminal-only loss in the strict core. Two of the 30 provenance-exclusive
-orthogroups are demonstrably of this kind. The terminal excess among cloud
-gains is therefore an upper bound on genuine lineage-restricted acquisition,
-and the inference we draw from it is directional, that cloud families turn
-over on short branches rather than representing an eroding ancestral
-repertoire, and not quantitative. Repeating the reconstruction on an
-annotation-independent presence/absence matrix is the test that would
-separate the two, and we identify it as the outstanding one.
+One feature of this reconstruction is diagnostic rather than evolutionary and
+indicates that the pattern is not safe to interpret. The strict core, defined
+by presence in at least 99\% of genomes, registers no gains but 23 losses, 22
+of them on terminal branches. Terminal-only loss in a compartment defined as
+near universal is per-genome dropout, not gene loss. The same dropout acts in
+the opposite direction in the low-frequency compartment, where a gene present
+in every genome but called in one of them enters the reconstruction as a
+single terminal gain in the cloud.
+
+Repeating the reconstruction on the nucleotide-level matrix, with the same
+topology, the same model and the same compartment thresholds, confirms that
+reading and removes the basis for the first one. Across all 290 genomes the
+cloud compartment falls from 50 orthogroups to 29, of which 26 are the
+provenance-exclusive set. The terminal fraction among cloud gains does not
+fall with it but rises, to 305 of 320 (95.3\%), and the reason it does is
+that those 26 provenance-exclusive orthogroups contribute 303 of the 305
+terminal gains. Of the 50 orthogroups assigned to the cloud by gene calls, 14
+are in fact present in at least 99\% of genomes once the assemblies are
+searched by sequence, five fall in the shell and two are not recovered at
+all. In the conservative public-assembly reconstruction, where the gene-call
+cloud holds 20 orthogroups, the nucleotide-level cloud reduces to three,
+carrying four inferred gains in total, which supports no quantitative
+statement of any kind.
+
+The terminal excess among cloud gains is therefore an artefact of annotation
+dropout and assembly provenance rather than evidence of recent gene
+acquisition, and the cloud compartment cannot be read as a record of
+short-lived, lineage-restricted acquisition. Both reconstructions
+are reported in full in Supplementary File S6 so that the discrepancy can be
+examined directly. What the comparison does establish is methodological: a
+gain--loss reconstruction inherits the error structure of the matrix it is
+given, and in viral pan-genomes assembled from heterogeneous archival data
+that error is neither small nor random. We draw no conclusion about the tempo
+of gene acquisition in this genus, and regard the question as requiring
+uniformly generated assemblies rather than further analysis of the existing
+archive.
 
 \paragraph{Comparative architecture and structural variation.}
 \label{subsec:synteny_results}
@@ -682,8 +692,8 @@ vaccine strains, classical wild-type lineages and recombinant field strains
 in distinct subclades; SPPV and GTPV formed tighter clades restricted to
 their endemic ranges.
 
-One feature of this topology requires correction relative to our earlier
-reading of it. Each of the three species clades carries 100\% bootstrap
+One feature of this topology is easily over-read. Each of the three species
+clades carries 100\% bootstrap
 support, but that support attaches to the split separating LSDV from SPPV
 and GTPV, which in an unrooted tree is a single bipartition and therefore
 carries no information about which side of it holds the root. The base of
@@ -1145,13 +1155,19 @@ annotation differences cannot be settled from gene calls alone. This
 is a caution about pan-genome studies built on clinically derived viral
 assemblies, where such artefacts enter the cloud compartment preferentially
 and are invisible to filters applied at the level of whole genomes rather
-than gene families. Gene-content reconstruction over the public assemblies
-alone assigned cloud turnover to 49 gains against 11 losses, with 37 of 49
-gains (75.5\%) on terminal branches, consistent with recent lineage-restricted
-acquisitions. That reconstruction is itself built on gene calls, so the
-terminal fraction is an upper bound and the conclusion we draw from it is
-directional: cloud families turn over on short branches, and we do not
-quantify the rate at which they do so.
+than gene families. Ancestral gene-content reconstruction illustrates how far that
+caution has to be taken. On the gene-call matrix the cloud compartment
+appears to turn over on short branches, with 37 of 49 inferred gains (75.5\%)
+terminal across the public assemblies, a pattern that would place gene
+acquisition on recent, lineage-restricted branches. Repeated on the
+nucleotide-level matrix the pattern does not survive: 26 of the 29 remaining
+cloud orthogroups are the provenance-exclusive set and account for 303 of 305
+terminal gains, 14 of the 50 gene-call cloud orthogroups prove to be present
+in at least 99\% of genomes, and the public-assembly cloud reduces from 20
+orthogroups to three, carrying four gains in total. That outcome is itself the result worth reporting: a gain--loss reconstruction
+inherits the error structure of the matrix it is given, and the tempo of gene
+acquisition in this genus cannot be estimated from archival assemblies of
+heterogeneous provenance.
 
 Several constraints follow from the design. The study is entirely
 computational, and no isolate was newly sequenced for it: the 53 assemblies
@@ -1444,12 +1460,14 @@ other analysis rather than on one estimated from the gene content itself.
 Because the low-frequency compartment is structured by assembly provenance,
 the entire reconstruction was repeated on the 237 public assemblies alone,
 which carry 176 of the 206 orthogroups. Those figures are the ones reported,
-for the reason given in the Results. Both runs are in Supplementary File
-S6. Both were performed on the gene-call matrix, so the annotation dropout
-quantified under \emph{Nucleotide-level validation of the presence/absence
-matrix} below propagates into them as spurious terminal gains in the
-low-frequency compartment, and the terminal fractions obtained are
-accordingly treated as upper bounds.
+for the reason given in the Results. Because the gene-call matrix carries the annotation dropout quantified under
+\emph{Nucleotide-level validation of the presence/absence matrix} below, which
+enters a gain--loss reconstruction as spurious terminal gains in the
+low-frequency compartment, the whole procedure was then repeated on the
+nucleotide-level matrix. Topology, substitution model, compartment thresholds
+and event classification were held identical, so that any difference between
+the two reconstructions is attributable to the matrix alone. All four runs,
+two matrices by two datasets, are in Supplementary File S6.
 
 \subsection*{Temporal signal}
 
@@ -1791,7 +1809,7 @@ the deviation is auditable.
     \item \textbf{Supplementary File S3:} Functional classification of the 60 core genes used for the constraint comparison, giving for each the product annotation, assigned functional class, and MG94$\times$REV global ratio, together with per-class summaries, Kruskal--Wallis and Holm-corrected pairwise statistics, and the eight manual class overrides.
     \item \textbf{Supplementary File S4:} The 121 codons carrying a fixed difference on the ancestral LSDV branch, giving orthogroup, codon position, ancestral and derived codon and residue, synonymous status, the radical or conservative classification under the four-category charge and polarity grouping, posterior probability, and ingroup call count; with the per-gene positional clustering tests (gene length, span, exact span probability, Holm-corrected value, window and Kolmogorov--Smirnov statistics and local gap frequency) and the resulting division into nameable and alignment-limited subsets.
     \item \textbf{Supplementary File S5:} The 60 universal single-copy core orthogroups used for the supermatrix and all selection analyses, giving identifier, LSDV locus tag, protein length, product annotation and Prokka assembly identifier.
-    \item \textbf{Supplementary File S6:} Ancestral gene-content reconstruction: per-branch gain and loss events for all 290 genomes and for the 237 public assemblies alone, with each event's branch, whether it is terminal or internal, the orthogroup concerned and its pan-genome compartment, and the compartment-level tallies quoted in the Results.
+    \item \textbf{Supplementary File S6:} Ancestral gene-content reconstruction: per-orthogroup gain and loss events for all 290 genomes and for the 237 public assemblies alone, on both the gene-call and the nucleotide-level presence/absence matrices, giving for each orthogroup the number of terminal and internal gains and losses and its pan-genome compartment, together with the compartment-level tallies quoted in the Results and a side-by-side comparison of the two matrices.
     \item \textbf{Supplementary File S7:} Root inference output: per-rooting log-likelihoods, AU, ELW and RELL weights for the full dataset and each balanced replicate.
     \item \textbf{Supplementary File S8:} Gubbins output for the 90 recombination blocks, giving for each the ancestral node or terminal taxon, start and end coordinates in the 110,321-bp core alignment, length and SNP count.
     \item \textbf{Supplementary File S9:} Recombination breakpoint analysis: every breakpoint with its branch label and descendant count, the binned density against a uniform null, the intervals covered by two or more independent blocks, and the seven blocks on the branch entering \texttt{Node\_147}.
@@ -1832,8 +1850,8 @@ command lines, conda environment specifications, execution logs, per-stage
 documentation, derived result tables, and supplementary datasets are
 available at
 \url{https://github.com/RaanaT1375/capripoxvirus-pangenome} (release
-v2.1.0) and permanently archived on Zenodo at
-\url{https://doi.org/10.5281/zenodo.24420766}. All raw sequencing reads
+v2.2.1) and permanently archived on Zenodo at
+\url{https://doi.org/10.5281/zenodo.24761255}. All raw sequencing reads
 and reference genome assemblies analyzed in this study are publicly
 available in NCBI GenBank and the Sequence Read Archive (SRA), with full
 accession numbers and quality-control curation records provided in
